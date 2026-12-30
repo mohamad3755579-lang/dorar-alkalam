@@ -182,7 +182,54 @@ $("saveBtn").onclick=async()=>{
  finally{btn.disabled=false}
 };
 async function deleteFile(path){if(!path)return;try{await storage.ref().child(path).delete()}catch(e){console.warn("تعذّر حذف ملف التخزين",e)}}
-async function deletePost(p){
+async function upload(file,folder,oldPath){
+ if(!file) return {url:null,path:oldPath||""};
+
+ const maxSize = folder === "icons" ? 400 : 1200;
+ const maxBytes = folder === "icons" ? 120000 : 450000;
+
+ const img = new Image();
+ const objectUrl = URL.createObjectURL(file);
+
+ try {
+  await new Promise((resolve,reject)=>{
+   img.onload=resolve;
+   img.onerror=reject;
+   img.src=objectUrl;
+  });
+
+  const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.round(img.width*scale);
+  canvas.height=Math.round(img.height*scale);
+
+  const ctx=canvas.getContext("2d");
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+  let blob=null;
+  for(let quality=0.8;quality>=0.3;quality-=0.1){
+   blob=await new Promise(resolve=>
+    canvas.toBlob(resolve,"image/webp",quality)
+   );
+   if(blob && blob.size<=maxBytes) break;
+  }
+
+  if(!blob || blob.size>maxBytes){
+   throw new Error("الصورة كبيرة، جرّب صورة أصغر");
+  }
+
+  const url=await new Promise((resolve,reject)=>{
+   const reader=new FileReader();
+   reader.onload=()=>resolve(reader.result);
+   reader.onerror=reject;
+   reader.readAsDataURL(blob);
+  });
+
+  return {url,path:""};
+ } finally {
+  URL.revokeObjectURL(objectUrl);
+ }
+}
  if(!confirm("متأكد إنك بدك تحذف المنشور؟"))return;
  try{await db.collection("posts").doc(p.id).delete();await deleteFile(p.imagePath);await deleteFile(p.iconPath);message("status","تم حذف المنشور ✓")}
  catch(e){message("status","فشل الحذف: "+e.message,true)}
