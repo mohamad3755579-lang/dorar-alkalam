@@ -51,6 +51,8 @@ const firebaseConfig = {
   projectId: "dorar-alkalam-80615",
   appId: "1:662903718163:web:7fedf3eff14ae587f6dae6"
 };
+  const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 async function loadPosts(){
 const container=document.getElementById("posts-list");
 try{
