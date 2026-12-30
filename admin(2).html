@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16834a">
+  <title>لوحة إدارة درر الكلام</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f3f6f4;color:#17231b;font-family:Tahoma,Arial,sans-serif}
+    .wrap{max-width:760px;margin:28px auto;padding:16px}
+    .card{background:#fff;border:1px solid #e1e9e3;border-radius:16px;padding:22px;box-shadow:0 8px 26px #173b2410}
+    h1{margin:0 0 8px;color:#137442;font-size:25px}
+    p{color:#5d6b61;line-height:1.7}
+    label{display:block;margin:15px 0 7px;font-weight:bold}
+    input,textarea{width:100%;padding:13px;border:1px solid #cbd8ce;border-radius:10px;font:inherit;background:#fff}
+    textarea{min-height:130px;resize:vertical}
+    button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:bold;cursor:pointer;background:#16834a;color:#fff}
+    button.secondary{background:#e8f2eb;color:#12663a}
+    button.danger{background:#b83232}
+    button:disabled{opacity:.55;cursor:wait}
+    .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+    .hidden{display:none!important}
+    .msg{margin-top:13px;padding:11px;border-radius:9px;background:#fff4df;color:#805500;line-height:1.6;overflow-wrap:anywhere}
+    .post{border:1px solid #e0e8e2;border-radius:12px;padding:14px;margin-top:12px}
+    .post h3{margin:0 0 8px}
+    .post p{white-space:pre-wrap;margin:0}
+    .muted{font-size:13px;color:#718076}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="card">
+    <h1>درر الكلام — لوحة الإدارة</h1>
+    <p>سجّل الدخول بالبريد الإلكتروني وكلمة المرور لإدارة المنشورات.</p>
+
+    <div id="loginBox">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="username" placeholder="name@example.com">
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور">
+      <div class="actions">
+        <button id="loginBtn" type="button">تسجيل الدخول</button>
+      </div>
+      <div class="muted" style="margin-top:10px">ملاحظة: لازم يكون هذا البريد مسجّلاً مسبقاً في Firebase ومجهّزاً بكلمة مرور. ما في إنشاء حساب من هذه الصفحة.</div>
+    </div>
+
+    <div id="adminBox" class="hidden">
+      <div class="top">
+        <div><strong>أهلاً بك في لوحة الإدارة</strong><div id="who" class="muted"></div></div>
+        <button id="logoutBtn" class="secondary" type="button">تسجيل الخروج</button>
+      </div>
+      <hr style="border:0;border-top:1px solid #e5ece6;margin:18px 0">
+      <h2 style="font-size:19px">إضافة منشور</h2>
+      <label for="title">عنوان المنشور</label>
+      <input id="title" placeholder="اكتب عنوان المنشور">
+      <label for="content">نص المنشور</label>
+      <textarea id="content" placeholder="اكتب نص المنشور هنا"></textarea>
+      <div class="actions">
+        <button id="saveBtn" type="button">نشر المنشور</button>
+        <button id="cancelBtn" class="secondary hidden" type="button">إلغاء التعديل</button>
+      </div>
+      <h2 style="font-size:19px;margin-top:26px">المنشورات</h2>
+      <div id="posts"><p>جاري تحميل المنشورات...</p></div>
+    </div>
+    <div id="message" class="msg hidden" role="status"></div>
+  </section>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import {
+    getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
+  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import {
+    getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc,
+    query, orderBy, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCWZDMLmUU8akEtcvolV-z3AiTikqnRHVA",
+    authDomain: "dorar-alkalam-80615.firebaseapp.com",
+    projectId: "dorar-alkalam-80615",
+    appId: "1:662903718163:web:7fedf3eff14ae587f6dae6"
+  };
+
+  const ADMIN_UID = "AsC1VWeDgUaJ7vesyNTop9u6NbR2";
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const $ = (id) => document.getElementById(id);
+  let editingId = null;
+
+  function showMessage(message, isError = true) {
+    const box = $("message");
+    box.textContent = message;
+    box.classList.remove("hidden");
+    box.style.background = isError ? "#fff0ed" : "#eaf7ed";
+    box.style.color = isError ? "#9a2c20" : "#176536";
+  }
+
+  function friendlyError(error) {
+    const code = error?.code || "";
+    const map = {
+      "auth/invalid-email": "البريد الإلكتروني غير صحيح.",
+      "auth/missing-password": "اكتب كلمة المرور.",
+      "auth/invalid-credential": "البريد أو كلمة المرور غير صحيحين.",
+      "auth/user-not-found": "ما في حساب بهذا البريد.",
+      "auth/wrong-password": "كلمة المرور غير صحيحة.",
+      "auth/too-many-requests": "محاولات كثيرة. انتظر قليلاً ثم جرّب.",
+      "auth/operation-not-allowed": "تسجيل الدخول بالبريد وكلمة المرور غير مفعّل في Firebase. فعّل Email/Password من Authentication ثم Sign-in method.",
+      "permission-denied": "Firebase رفض العملية. تأكد من قواعد Firestore وأن UID الأدمن صحيح."
+    };
+    return map[code] || error?.message || "صار خطأ غير معروف.";
+  }
+
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+    if (!email || !password) return showMessage("اكتب البريد الإلكتروني وكلمة المرور.");
+    $("loginBtn").disabled = true;
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      showMessage("تم تسجيل الدخول.", false);
+    } catch (e) {
+      showMessage(friendlyError(e));
+    } finally {
+      $("loginBtn").disabled = false;
+    }
+  });
+
+  $("logoutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+  });
+
+  $("saveBtn").addEventListener("click", async () => {
+    const title = $("title").value.trim();
+    const content = $("content").value.trim();
+    if (!title || !content) return showMessage("اكتب العنوان ونص المنشور.");
+    $("saveBtn").disabled = true;
+    try {
+      if (editingId) {
+        await updateDoc(doc(db, "posts", editingId), {
+          title, content, updatedAt: serverTimestamp()
+        });
+        showMessage("تم تعديل المنشور.", false);
+      } else {
+        await addDoc(collection(db, "posts"), {
+          title, content, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+        });
+        showMessage("تم نشر المنشور.", false);
+      }
+      clearForm();
+      await loadPosts();
+    } catch (e) {
+      showMessage(friendlyError(e));
+    } finally {
+      $("saveBtn").disabled = false;
+    }
+  });
+
+  $("cancelBtn").addEventListener("click", clearForm);
+
+  function clearForm() {
+    editingId = null;
+    $("title").value = "";
+    $("content").value = "";
+    $("saveBtn").textContent = "نشر المنشور";
+    $("cancelBtn").classList.add("hidden");
+  }
+
+  async function loadPosts() {
+    $("posts").textContent = "جاري تحميل المنشورات...";
+    try {
+      const q = query(collection(db, "posts"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      $("posts").replaceChildren();
+      if (snap.empty) {
+        $("posts").textContent = "ما في منشورات حالياً.";
+        return;
+      }
+      snap.forEach((item) => {
+        const data = item.data();
+        const article = document.createElement("article");
+        article.className = "post";
+        const heading = document.createElement("h3");
+        heading.textContent = data.title || "بدون عنوان";
+        const body = document.createElement("p");
+        body.textContent = data.content || "";
+        const controls = document.createElement("div");
+        controls.className = "actions";
+        const edit = document.createElement("button");
+        edit.type = "button";
+        edit.className = "secondary";
+        edit.textContent = "تعديل";
+        edit.addEventListener("click", () => {
+          editingId = item.id;
+          $("title").value = data.title || "";
+          $("content").value = data.content || "";
+          $("saveBtn").textContent = "حفظ التعديل";
+          $("cancelBtn").classList.remove("hidden");
+          window.scrollTo({top: 0, behavior: "smooth"});
+        });
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "danger";
+        remove.textContent = "حذف";
+        remove.addEventListener("click", async () => {
+          if (!confirm("متأكد إنك بدك تحذف هالمنشور؟")) return;
+          try {
+            await deleteDoc(doc(db, "posts", item.id));
+            showMessage("تم حذف المنشور.", false);
+            await loadPosts();
+          } catch (e) {
+            showMessage(friendlyError(e));
+          }
+        });
+        controls.append(edit, remove);
+        article.append(heading, body, controls);
+        $("posts").append(article);
+      });
+    } catch (e) {
+      $("posts").textContent = friendlyError(e);
+    }
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      $("loginBox").classList.remove("hidden");
+      $("adminBox").classList.add("hidden");
+      return;
+    }
+    if (user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      showMessage("هذا الحساب ليس حساب الأدمن المصرّح له.");
+      return;
+    }
+    $("loginBox").classList.add("hidden");
+    $("adminBox").classList.remove("hidden");
+    $("who").textContent = user.email || "";
+    await loadPosts();
+  });
+</script>
+</body>
+</html>
