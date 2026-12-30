@@ -1,10 +1,390 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f35"><meta name="description" content="درر الكلام — حكم وخواطر وكلمات تلامس القلب"><title>درر الكلام | كلمات تلامس القلب</title><style>
-:root{--g:#123f35;--g2:#1d5b4b;--gold:#d8b86a;--cream:#f7f5ef;--ink:#24332e;--muted:#75817b}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}a{color:inherit;text-decoration:none}.top{background:#092b21;color:#fff;padding:13px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:bold;font-size:20px;color:#f2d783}.top a:last-child{font-size:13px;color:#f2d783}.hero{background:radial-gradient(ellipse at 50% 10%,#2b765c,var(--g) 70%);color:white;text-align:center;padding:56px 18px 48px}.orn{color:var(--gold);font-size:25px}h1{font-size:clamp(34px,7vw,52px);margin:10px 0}.hero p{line-height:2;color:#e5eee8;margin:0}.tag{display:inline-block;margin-top:20px;padding:9px 18px;border:1px solid #d8b86a99;border-radius:30px;color:#f5df9e;font-size:13px}nav{position:sticky;top:0;z-index:3;background:white;box-shadow:0 4px 18px #183e3010;display:flex;justify-content:center;gap:26px;padding:14px 8px}nav a{font-size:13px;font-weight:bold;color:var(--g)}main{max-width:1100px;margin:auto;padding:35px 16px 55px}.head{text-align:center;margin-bottom:20px}.eyebrow{font-size:12px;color:#9c782a;font-weight:bold}h2{color:var(--g);margin:8px 0;font-size:25px}.muted{color:var(--muted);font-size:14px;line-height:1.8}.tools{max-width:720px;margin:23px auto;display:flex;gap:9px}.search{flex:1;min-width:0;border:1px solid #e1ddcf;border-radius:13px;padding:13px 15px;font:inherit}.filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filters button,.act{border:1px solid #e5dfce;background:white;color:var(--g);border-radius:22px;padding:8px 14px;font:inherit;font-size:12px;cursor:pointer}.filters button.active{background:var(--g);color:white}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:white;border:1px solid #eee9dc;border-radius:17px;padding:19px;box-shadow:0 7px 22px #193b2b0a;display:flex;flex-direction:column;min-height:230px}.card img.mainimg{width:100%;height:175px;object-fit:cover;border-radius:12px;margin-bottom:13px}.cardtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.symbol{width:37px;height:37px;border-radius:12px;background:#f4efdf;color:#98752c;display:grid;place-items:center;font-size:19px}.cat{font-size:11px;color:#98752c;background:#faf6e9;border-radius:20px;padding:6px 10px}.card h3{font-size:16px;color:var(--g);margin:0 0 8px}.card p{font-size:14px;line-height:2;color:#4b5751;white-space:pre-wrap;margin:0}.foot{margin-top:auto;padding-top:17px;display:flex;gap:7px;flex-wrap:wrap}.act{border-radius:10px;padding:8px 11px}.act:hover{border-color:var(--gold);background:#faf7ed}.empty,.loading{grid-column:1/-1;text-align:center;background:white;border-radius:15px;padding:30px;color:var(--muted)}.banner{margin-top:40px;background:#eee8d7;border-radius:18px;text-align:center;padding:27px}.banner p{color:var(--g);font-size:18px;line-height:2}footer{background:#10392f;color:#e8eee9;text-align:center;padding:24px;font-size:12px;line-height:2}footer span{color:var(--gold)}@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.hero{padding:42px 14px}nav{gap:18px}nav a{font-size:12px}main{padding:26px 12px}.grid{grid-template-columns:1fr}.card{min-height:unset}.card img.mainimg{height:190px}}
-</style></head><body><div class="top"><a class="brand" href="#">✦ درر الكلام</a><a href="/admin.html">لوحة الإدارة</a></div><header class="hero"><div class="orn">✧ ✦ ✧</div><h1>درر الكلام</h1><p>كلمات تلامس القلب، وحِكم تنير الطريق،<br>وخواطر تبقى معنا مهما مرّ الزمن.</p><div class="tag">مساحة للكلمة الجميلة والمعنى الأجمل</div></header><nav><a href="#">الرئيسية</a><a href="#posts">المنشورات</a><a href="#wisdom">خواطر وحكم</a></nav><main><section id="posts"><div class="head"><div class="eyebrow">كلمات مختارة بعناية</div><h2>من بستان الكلام</h2><div class="muted">تصفّح الكلمات، وابحث عن العبارة التي تشبه قلبك.</div></div><div class="tools"><input id="search" class="search" placeholder="ابحث عن حكمة أو خاطرة..."></div><div class="filters" id="filters"><button class="active" data-cat="all">الكل</button><button data-cat="حكمة">حكم</button><button data-cat="خاطرة">خواطر</button><button data-cat="اقتباس">اقتباسات</button><button data-cat="دعاء">أدعية</button></div><div id="grid" class="grid"><div class="loading">عم نحمّل أجمل الكلمات...</div></div></section><section id="wisdom" class="banner"><div class="eyebrow">وقفة مع النفس</div><p>«الكلمة الطيبة لا تحتاج إلى مال، لكنها قد تصنع في القلب فرحاً لا يُقدّر بثمن»</p></section></main><footer><div>© 2026 <span>درر الكلام</span> — جميع الحقوق محفوظة</div><div>صُنعت المحبة في كل كلمة ✦</div></footer>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
-const firebaseConfig={apiKey:"AIzaSyCWZDMLmUU8akEtcvolV-z3AiTikqnRHVA",authDomain:"dorar-alkalam-80615.firebaseapp.com",projectId:"dorar-alkalam-80615",appId:"1:662903718163:web:7fedf3eff14ae587f6dae6"};
-const $=id=>document.getElementById(id);let all=[],cat='all';const samples=[{title:'حكمة اليوم',content:'ازرع جميلاً ولو في غير موضعه، فلا يضيع جميل أينما زُرع.',category:'حكمة'},{title:'من روائع الكلام',content:'ابتسم، فالحياة لا تستحق أن نحمل في قلوبنا كل هذا التعب.',category:'اقتباس'},{title:'خاطرة',content:'بعض الكلمات تبقى في القلب مهما مرّ عليها الزمن.',category:'خاطرة'}];
-function render(){const q=$('search').value.trim().toLowerCase();const list=all.filter(p=>(p.status!=='draft')&&(cat==='all'||String(p.category||'حكمة')===cat)&&((String(p.title||'')+' '+String(p.content||p.text||'')).toLowerCase().includes(q)));$('grid').replaceChildren();if(!list.length){const e=document.createElement('div');e.className='empty';e.textContent='ما لقينا منشورات مطابقة لبحثك.';$('grid').append(e);return}list.forEach(p=>{const c=document.createElement('article');c.className='card';if(p.imageUrl){const im=document.createElement('img');im.className='mainimg';im.loading='lazy';im.src=p.imageUrl;im.alt=p.title||'صورة المنشور';c.append(im)}const top=document.createElement('div');top.className='cardtop';const sym=document.createElement('div');sym.className='symbol';sym.textContent=p.iconText||'✦';const label=document.createElement('span');label.className='cat';label.textContent=p.category||'كلمات جميلة';top.append(sym,label);const h=document.createElement('h3');h.textContent=p.title||'من درر الكلام';const para=document.createElement('p');para.textContent=p.content||p.text||'';const foot=document.createElement('div');foot.className='foot';const like=document.createElement('button');like.className='act';const key='dorar-liked-'+p.id;let liked=localStorage.getItem(key)==='1';like.textContent=liked?'♥ أعجبك':'♡ إعجاب';like.onclick=()=>{liked=!liked;localStorage.setItem(key,liked?'1':'0');like.textContent=liked?'♥ أعجبك':'♡ إعجاب'};const copy=document.createElement('button');copy.className='act';copy.textContent='نسخ';copy.onclick=async()=>{try{await navigator.clipboard.writeText((p.title||'')+'\n'+para.textContent);copy.textContent='تم النسخ ✓'}catch(e){copy.textContent='انسخ يدوياً'}};const share=document.createElement('button');share.className='act';share.textContent='مشاركة';share.onclick=async()=>{const data={title:p.title||'درر الكلام',text:para.textContent,url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.title+'\n'+data.text+'\n'+data.url);share.textContent='تم نسخ الرابط ✓'}}catch(e){}};foot.append(like,copy,share);c.append(top,h,para,foot);$('grid').append(c)})}
-$('search').addEventListener('input',render);$('filters').onclick=e=>{const b=e.target.closest('button[data-cat]');if(!b)return;cat=b.dataset.cat;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));render()};
-try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);firebase.firestore().collection('posts').onSnapshot(s=>{all=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));if(!all.length)all=samples;render()},e=>{console.error(e);all=samples;render()})}catch(e){console.error(e);all=samples;render()}
-</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123f35">
+  <title>درر الكلام</title>
+  <style>
+    :root {
+      --g: #123f35;
+      --g2: #1d5b4b;
+      --gold: #d8b86a;
+      --bg: #f4f6f2;
+      --card: #ffffff;
+      --ink: #24332e;
+      --muted: #667770;
+      --line: #e4dcc6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.75;
+    }
+    header {
+      background: linear-gradient(125deg, #061f18, var(--g2));
+      color: #fff;
+      padding: 28px max(16px, calc((100% - 1080px) / 2));
+      border-bottom: 3px solid var(--gold);
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #f3d987;
+      font-size: 32px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 8px auto 0;
+      color: #e8e0c8;
+      font-size: 15px;
+      max-width: 600px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .admin-link {
+      color: #f3d987;
+      text-decoration: none;
+      font-size: 13px;
+      border: 1px solid #d8b86a88;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+    main {
+      max-width: 1080px;
+      margin: 22px auto 50px;
+      padding: 0 14px;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 6px 20px #193a280d;
+      margin-bottom: 20px;
+    }
+    .search-box {
+      width: 100%;
+      border: 1px solid #d8ddcf;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    .search-box:focus {
+      outline: 2px solid #d8b86a66;
+      border-color: #b9953d;
+    }
+    .cats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      border: 1px solid var(--line);
+      background: #f5f7f1;
+      color: var(--g);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--g);
+      color: #f3d987;
+      border-color: var(--g);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 24px #193a280f;
+      transition: transform .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-img {
+      width: 100%;
+      height: 195px;
+      object-fit: cover;
+      background: #edf2eb;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #edf2eb;
+      color: var(--g);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .badge img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      color: var(--g);
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+      white-space: pre-wrap;
+      flex: 1;
+    }
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: flex-end;
+    }
+    .copy-btn {
+      border: 0;
+      background: linear-gradient(120deg, #f1d77d, #c49b3d);
+      color: #183322;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 34px 16px;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 18px;
+    }
+    @media (max-width: 600px) {
+      header h1 { font-size: 26px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <span></span>
+      <a class="admin-link" href="/admin">لوحة الإدارة ↗</a>
+    </div>
+    <h1>✦ درر الكلام ✦</h1>
+    <p>مختارات من الحكم، الخواطر، الاقتباسات والأدعية اليومية</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <input id="searchInput" class="search-box" placeholder="ابحث في المنشورات أو الكلمات...">
+      <div class="cats" id="cats">
+        <button class="cat-btn active" data-cat="all">الكل</button>
+        <button class="cat-btn" data-cat="حكمة">حكمة</button>
+        <button class="cat-btn" data-cat="خاطرة">خاطرة</button>
+        <button class="cat-btn" data-cat="اقتباس">اقتباس</button>
+        <button class="cat-btn" data-cat="دعاء">دعاء</button>
+        <button class="cat-btn" data-cat="منوعات">منوعات</button>
+      </div>
+    </section>
+
+    <section id="postsGrid" class="grid">
+      <div class="empty">جاري تحميل درر الكلام...</div>
+    </section>
+  </main>
+
+  <footer>درر الكلام © 2026</footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    'use strict';
+    const firebaseConfig = {
+      apiKey: "AIzaSyCWZDMLmUU8akEtcvolV-z3AiTikqnRHVA",
+      authDomain: "dorar-alkalam-80615.firebaseapp.com",
+      projectId: "dorar-alkalam-80615",
+      appId: "1:662903718163:web:7fedf3eff14ae587f6dae6"
+    };
+
+    const grid = document.getElementById('postsGrid');
+    const searchInput = document.getElementById('searchInput');
+    let allPosts = [];
+    let activeCat = 'all';
+
+    function formatDate(ts) {
+      if (!ts || !ts.toDate) return '';
+      try {
+        return ts.toDate().toLocaleDateString('ar-SY', { year: 'numeric', month: 'short', day: 'numeric' });
+      } catch {
+        return '';
+      }
+    }
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = allPosts.filter(p => {
+        const catOk = activeCat === 'all' || (p.category || 'منوعات') === activeCat;
+        const text = `${p.title || ''} ${p.content || ''} ${p.category || ''}`.toLowerCase();
+        return catOk && text.includes(q);
+      });
+
+      grid.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'لا توجد منشورات مطابقة حالياً.';
+        grid.append(empty);
+        return;
+      }
+
+      filtered.forEach(p => {
+        const card = document.createElement('article');
+        card.className = 'card';
+
+        if (p.imageUrl) {
+          const im = document.createElement('img');
+          im.className = 'card-img';
+          im.src = p.imageUrl;
+          im.alt = p.title || 'صورة المنشور';
+          im.loading = 'lazy';
+          card.append(im);
+        }
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge';
+        if (p.iconUrl) {
+          const ico = document.createElement('img');
+          ico.src = p.iconUrl;
+          ico.alt = '';
+          badge.append(ico);
+        } else if (p.iconText) {
+          badge.append(document.createTextNode(p.iconText + ' '));
+        }
+        badge.append(document.createTextNode(p.category || 'منوعات'));
+
+        const dt = document.createElement('span');
+        dt.className = 'date';
+        dt.textContent = formatDate(p.createdAt);
+
+        meta.append(badge, dt);
+
+        const h2 = document.createElement('h2');
+        h2.textContent = p.title || 'بدون عنوان';
+
+        const text = document.createElement('p');
+        text.textContent = p.content || '';
+
+        const footer = document.createElement('div');
+        footer.className = 'card-footer';
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = 'نسخ النص';
+        copyBtn.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(`${p.title || ''}
+${p.content || ''}`.trim());
+            copyBtn.textContent = 'تم النسخ ✓';
+            setTimeout(() => copyBtn.textContent = 'نسخ النص', 1800);
+          } catch {
+            copyBtn.textContent = 'تعذر النسخ';
+          }
+        };
+        footer.append(copyBtn);
+
+        body.append(meta, h2, text, footer);
+        card.append(body);
+        grid.append(card);
+      });
+    }
+
+    document.getElementById('cats').addEventListener('click', e => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCat = btn.dataset.cat;
+      render();
+    });
+
+    searchInput.addEventListener('input', render);
+
+    try {
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+      db.collection('posts')
+        .where('status', '==', 'published')
+        .onSnapshot(snap => {
+          allPosts = snap.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+          render();
+        }, err => {
+          grid.replaceChildren();
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'تعذر تحميل المنشورات: ' + (err.code || err.message);
+          grid.append(empty);
+        });
+    } catch (e) {
+      grid.innerHTML = '<div class="empty">خطأ تهيئة Firebase: ' + e.message + '</div>';
+    }
+  </script>
+</body>
+</html>

@@ -1,8 +1,23 @@
-ملفات درر الكلام المصححة
-1) استبدل index.html الموجود بالملف index.html الجديد.
-2) استبدل admin.html الموجود بالملف admin.html الجديد.
-3) لا تحذف أي بيانات من Firestore.
-4) UID الأدمن داخل admin.html مضبوط مؤقتاً على UID الوارد في قواعد Firestore التي أرسلتها سابقاً: AsC1VWeDgUaJ7vesyNTop9u6NbR2. يجب التأكد أنه UID حساب المدير الفعلي من Firebase Authentication.
-5) زر الإعجاب الحالي محلي على نفس الجهاز/المتصفح، وليس عدّاد إعجابات عاماً على قاعدة البيانات. المشاركة تستخدم مشاركة الهاتف أو نسخ الرابط.
-6) الصور تُضغط وتحفظ داخل Firestore، لا يحتاج هذا Firebase Storage لكنه يحد حجم الصور.
-7) لا ترفع أي ملف Service Account JSON إلى GitHub أو إلى استضافة الموقع.
+درر الكلام - النسخة الكاملة المطوّرة
+===================================
+
+المحتويات:
+1. index.html  -> الواجهة الرئيسية للموقع (عرض المنشورات المنشورة فقط، بحث، تصفية حسب التصنيف، زر نسخ النص، متجاوب مع الموبايل).
+2. admin.html  -> لوحة الإدارة المطوّرة (دخول Firebase Auth، إحصائيات، ألوان قابلة للتبديل، إضافة/تعديل/حذف، ضغط الصور + دعم Cloudinary/ImgBB).
+
+قواعد Firestore المطلوبة (Firebase Console -> Firestore Database -> Rules):
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /posts/{postId} {
+      allow read: if resource.data.status == 'published' || (request.auth != null && request.auth.uid == 'hcj34zCLARXb4F2n0ZYNzk9Ustx2');
+      allow write: if request.auth != null && request.auth.uid == 'hcj34zCLARXb4F2n0ZYNzk9Ustx2';
+    }
+  }
+}
+
+ملاحظة رفع الصور:
+- لتفعيل رفع الصور الخارجي بدون استهلاك مساحة Firestore، عدّل UPLOAD_CONFIG في admin.html:
+  * لـ Cloudinary: ضع provider: 'cloudinary' مع cloudinaryCloudName و cloudinaryUploadPreset.
+  * لـ ImgBB: ضع provider: 'imgbb' مع imgbbApiKey.
+  * إذا بقي provider: 'none' سيتم ضغط الصورة وحفظها داخل Firestore.
