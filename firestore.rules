@@ -1,0 +1,26 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == "hcj34zCLARXb4F2n0ZYNzk9Ustx2";
+    }
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+
+      // A signed-in visitor (including Firebase anonymous users) can create
+      // or remove only their own like document. The document ID must be their UID.
+      match /likes/{userId} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['createdAt']);
+        allow delete: if request.auth != null
+          && request.auth.uid == userId;
+        allow update: if false;
+      }
+    }
+  }
+}
