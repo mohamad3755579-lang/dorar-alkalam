@@ -10,7 +10,7 @@
 'use strict';
 const firebaseConfig={apiKey:"AIzaSyCWZDMLmUU8akEtcvolV-z3AiTikqnRHVA",authDomain:"dorar-alkalam-80615.firebaseapp.com",projectId:"dorar-alkalam-80615",appId:"1:662903718163:web:7fedf3eff14ae587f6dae6"};
 // ملاحظة: هذه القيمة مأخوذة من قواعد Firestore التي شاركتها سابقاً. تأكد أنها UID حساب المدير الفعلي.
-const ADMIN_UID="hcj34zCLARXb4F2n0ZYNzk9Ustx2';const $=id=>document.getElementById(id);let auth,db,posts=[],unsub=null,imageCurrent='',iconCurrent='';
+const ADMIN_UID="hcj34zCLARXb4F2n0ZYNzk9Ustx2";const $=id=>document.getElementById(id);let auth,db,posts=[],unsub=null,imageCurrent='',iconCurrent='';
 function msg(id,s,bad=false){$(id).textContent=s;$(id).style.color=bad?'#b33b35':'var(--g)'}
 function applyTheme(v){const t={green:['#123f35','#1d5b4b','#d8b86a','#f4f6f2'],blue:['#173b58','#285d82','#c4d5e5','#f1f5f9'],purple:['#39234f','#69447d','#d8b86a','#f6f1f8'],dark:['#17221d','#294438','#d8b86a','#e9eee9']}[v]||['#123f35','#1d5b4b','#d8b86a','#f4f6f2'];['--g','--g2','--gold','--bg'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));localStorage.setItem('dorarAdminTheme',v);$('themePick').value=v}
 applyTheme(localStorage.getItem('dorarAdminTheme')||'green');$('themePick').addEventListener('change',e=>applyTheme(e.target.value));
