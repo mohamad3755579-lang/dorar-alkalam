@@ -103,7 +103,12 @@ const firebaseConfig={
  appId:"1:662903718163:web:7fedf3eff14ae587f6dae6"
 };
 const ADMIN_UID="hcj34zCLARXb4F2n0ZYNzk9Ustx2";
-firebase.initializeApp(firebaseConfig);
+try {
+ firebase.initializeApp(firebaseConfig);
+ console.log("Firebase اشتغل بنجاح");
+} catch(e) {
+ alert("خطأ Firebase: " + e.message);
+}
 const auth=firebase.auth(),db=firebase.firestore(),storage=firebase.storage();
 const $=id=>document.getElementById(id);
 let posts=[],unsubscribe=null,oldImagePath="",oldIconPath="";
