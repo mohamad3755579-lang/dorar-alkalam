@@ -58,6 +58,9 @@ main{max-width:1120px;margin:34px auto;padding:0 16px}
 .comment{font-size:12px;line-height:1.7;border-bottom:1px solid #eee8d8;padding:6px 0;overflow-wrap:anywhere}
 .empty,.loading{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
 .memberbar{max-width:1120px;margin:18px auto 0;padding:0 16px}.memberbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.memberactions{display:flex;gap:8px;flex-wrap:wrap}.memberbtn{border:1px solid var(--gold);border-radius:10px;padding:9px 13px;background:#fff;color:var(--g);font:inherit;font-size:13px;font-weight:bold;cursor:pointer}.memberbtn.primary{background:var(--g);color:#fff;border-color:var(--g)}.memberform{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);width:100%}.memberform.show{display:block}.memberform input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px;font:inherit}.membergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.memberstatus{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}.comment b{color:var(--g)}
+.profile-panel{display:none;max-width:1120px;margin:14px auto 0;padding:0 16px}.profile-panel.open{display:block}.profile-card{background:#fff;border:1px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 8px 24px #123f350d}.profile-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.profile-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--g2));border:2px solid var(--gold);color:#f5dc91;font-size:23px;font-weight:bold}.profile-head h2{margin:0;color:var(--g);font-size:20px}.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}.profile-stat{background:#f8f6ee;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.profile-stat b{display:block;color:var(--g);font-size:23px;margin-top:5px}.profile-edit{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile-edit input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.profile-activity{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.profile-activity h3{color:var(--g);font-size:15px}.profile-item{padding:9px 0;border-bottom:1px solid #f0ecdf;font-size:13px;line-height:1.7}.profile-note{font-size:11px;color:var(--muted);line-height:1.7}
+@media(max-width:560px){.profile-stats{grid-template-columns:1fr 1fr}.profile-stat:last-child{grid-column:1/-1}}
+
 .banner{margin:55px 0 30px;text-align:center;padding:34px 20px;background:linear-gradient(120deg,#0d3025,#1d5b4b);color:#fff;border:1px solid var(--gold);border-radius:22px}
 .banner p{font-size:20px;line-height:2;color:#f2dfa5}
 footer{text-align:center;background:#09291f;color:#d9e3dc;padding:25px 12px;font-size:12px;line-height:2}
@@ -76,6 +79,13 @@ footer span{color:#f1d77d}
 </header>
 <nav><a href="#">الرئيسية</a><a href="#posts">المنشورات</a><a href="#wisdom">خواطر وحكم</a></nav>
 <section class="memberbar" aria-label="حساب العضو"><div class="memberbox"><div><strong id="memberGreeting">أهلاً بك في درر الكلام 🌿</strong><div class="muted" id="memberHint">سجّل حساباً لتظهر مشاركاتك باسمك.</div></div><div class="memberactions" id="memberActions"><button class="memberbtn" id="showLogin">تسجيل الدخول</button><button class="memberbtn primary" id="showRegister">إنشاء حساب</button></div><div class="memberform" id="memberForm"><div class="membergrid"><label>الاسم الظاهر<input id="memberName" maxlength="40" placeholder="اسمك" autocomplete="name"></label><label>البريد الإلكتروني<input id="memberEmail" type="email" autocomplete="email" placeholder="name@example.com"></label></div><label>كلمة المرور<input id="memberPassword" type="password" minlength="6" autocomplete="current-password" placeholder="6 أحرف على الأقل"></label><div class="memberactions"><button class="memberbtn primary" id="memberSubmit">دخول</button><button class="memberbtn" id="memberCancel">إلغاء</button></div><div class="memberstatus" id="memberStatus">يمكنك التصفح كزائر أيضاً.</div></div></div></section>
+<section id="profilePanel" class="profile-panel" aria-label="الملف الشخصي"><div class="profile-card">
+ <div class="profile-head"><div class="profile-avatar" id="profileAvatar">د</div><div><h2 id="profileTitle">ملفي الشخصي</h2><div class="muted" id="profileEmail"></div></div></div>
+ <div class="profile-stats"><div class="profile-stat">تعليقاتي<b id="myCommentsCount">—</b></div><div class="profile-stat">إعجاباتي<b id="myLikesCount">—</b></div><div class="profile-stat">عضويتي<b id="memberSince">عضو</b></div></div>
+ <div class="profile-edit"><input id="profileNameInput" maxlength="40" placeholder="اسمك الظاهر"><button class="memberbtn primary" id="saveProfileName">حفظ الاسم</button><button class="memberbtn" id="closeProfile">إغلاق</button></div>
+ <div class="memberstatus" id="profileStatus"></div><div class="profile-activity"><h3>آخر تعليقاتي</h3><div id="myActivity" class="muted">جاري تحميل النشاط...</div></div>
+ <div class="profile-note">الصورة الرمزية حالياً تُنشأ تلقائياً من أول حرف من اسمك، بدون رفع صور أو خدمات مدفوعة.</div>
+</div></section>
 <main>
 <section id="posts">
 <div class="head">
@@ -249,7 +259,7 @@ function render(){
     const ref=db.collection('posts').doc(p.id).collection('likes').doc(lid);
     try{
      if(liked){
-      await ref.set({createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      await ref.set({createdAt:firebase.firestore.FieldValue.serverTimestamp(),...(currentUser?{memberUid:currentUser.uid}:{} )});
      }else{
       await ref.delete();
      }
@@ -381,12 +391,54 @@ async function updateMemberUI(user){
  currentUser=user||null;
  if(user){
   try{const ref=db.collection('members').doc(user.uid),snap=await ref.get();if(snap.exists)memberName=snap.data().displayName||user.email.split('@')[0];else{memberName=user.email.split('@')[0];await ref.set({displayName:memberName,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}}catch(e){memberName=user.email.split('@')[0];console.warn('member profile:',e)}
-  $('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('memberHint').textContent='حسابك مسجّل، وتعليقاتك ستظهر باسمك.';$('memberActions').replaceChildren();const out=document.createElement('button');out.className='memberbtn';out.textContent='تسجيل الخروج';out.onclick=()=>auth.signOut();$('memberActions').append(out);
+  $('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('memberHint').textContent='حسابك مسجّل، افتح ملفك الشخصي لمتابعة نشاطك.';$('memberActions').replaceChildren();const profileBtn=document.createElement('button');profileBtn.className='memberbtn primary';profileBtn.textContent='ملفي الشخصي';profileBtn.onclick=openProfile;$('memberActions').append(profileBtn);const out=document.createElement('button');out.className='memberbtn';out.textContent='تسجيل الخروج';out.onclick=()=>auth.signOut();$('memberActions').append(out);$('profilePanel').classList.remove('open');
  }else{
   memberName='';$('memberGreeting').textContent='أهلاً بك في درر الكلام 🌿';$('memberHint').textContent='سجّل حساباً لتظهر مشاركاتك باسمك.';$('memberActions').replaceChildren();const login=document.createElement('button');login.className='memberbtn';login.textContent='تسجيل الدخول';login.onclick=()=>openMemberForm('login');const reg=document.createElement('button');reg.className='memberbtn primary';reg.textContent='إنشاء حساب';reg.onclick=()=>openMemberForm('register');$('memberActions').append(login,reg);
  }
  render();
 }
+async function openProfile(){
+ if(!currentUser)return;
+ $('profilePanel').classList.add('open');$('profilePanel').scrollIntoView({behavior:'smooth',block:'start'});
+ $('profileTitle').textContent=memberName||'ملفي الشخصي';$('profileEmail').textContent=currentUser.email||'';
+ $('profileNameInput').value=memberName||'';$('profileAvatar').textContent=(memberName||'د').trim().charAt(0).toUpperCase()||'د';
+ $('profileStatus').textContent='جاري تحميل إحصائيات حسابك...';$('myActivity').textContent='جاري تحميل النشاط...';
+ try{
+  const memberSnap=await db.collection('members').doc(currentUser.uid).get();
+  const created=memberSnap.exists?memberSnap.data().createdAt:null;
+  $('memberSince').textContent=created&&created.toDate?created.toDate().toLocaleDateString('ar'): 'عضو';
+ }catch(e){$('memberSince').textContent='عضو'}
+ const postIds=all.filter(p=>p.id&&!String(p.id).startsWith('sample')).map(p=>p.id);
+ const jobs=await Promise.allSettled(postIds.map(async id=>{
+  const base=db.collection('posts').doc(id);
+  const pair=await Promise.all([
+   base.collection('comments').where('memberUid','==',currentUser.uid).get(),
+   base.collection('likes').doc(currentUser.uid).get()
+  ]);
+  return {comments:pair[0].docs,likes:pair[1].exists?1:0};
+ }));
+ const good=jobs.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ const comments=good.flatMap(x=>x.comments);
+ const likes=good.reduce((n,x)=>n+x.likes,0);
+ $('myCommentsCount').textContent=jobs.some(x=>x.status==='rejected')?'—':comments.length.toLocaleString('ar');
+ $('myLikesCount').textContent=jobs.some(x=>x.status==='rejected')?'—':likes.toLocaleString('ar');
+ if(jobs.some(x=>x.status==='rejected'))$('profileStatus').textContent='تعذّر تحميل بعض الإحصائيات. جرّب تحديث الصفحة.';else $('profileStatus').textContent='إحصائيات نشاطك محفوظة في حسابك. تُحتسب الإعجابات التي تسجلها وأنت داخل الحساب.';
+ comments.sort((a,b)=>(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0));
+ $('myActivity').replaceChildren();
+ if(!comments.length){$('myActivity').textContent='لسه ما عندك تعليقات مسجّلة.';return}
+ comments.slice(0,10).forEach(d=>{const el=document.createElement('div');el.className='profile-item';el.textContent=d.data().text||'تعليق';$('myActivity').append(el)});
+}
+$('closeProfile').onclick=()=>$('profilePanel').classList.remove('open');
+$('saveProfileName').onclick=async()=>{
+ if(!currentUser)return;const name=$('profileNameInput').value.trim();
+ if(name.length<2||name.length>40){$('profileStatus').textContent='الاسم لازم يكون بين حرفين و40 حرفاً.';return}
+ $('saveProfileName').disabled=true;
+ try{
+  await db.collection('members').doc(currentUser.uid).update({displayName:name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  memberName=name;$('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('profileTitle').textContent=memberName;$('profileAvatar').textContent=memberName.charAt(0).toUpperCase();$('profileStatus').textContent='تم تحديث اسمك بنجاح.';render();
+ }catch(e){$('profileStatus').textContent='تعذّر حفظ الاسم: '+(e.code||e.message)}finally{$('saveProfileName').disabled=false}
+};
+
 function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 async function recordVisit(){
  if(!db)return;const day=localDay(),visitor=anonId(),markId=visitor+'_'+day,mark=db.collection('siteVisitMarks').doc(markId),summary=db.collection('siteStats').doc('summary');
