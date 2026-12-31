@@ -57,6 +57,7 @@ main{max-width:1120px;margin:34px auto;padding:0 16px}
 .comments button:disabled{opacity:.6}
 .comment{font-size:12px;line-height:1.7;border-bottom:1px solid #eee8d8;padding:6px 0;overflow-wrap:anywhere}
 .empty,.loading{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.memberbar{max-width:1120px;margin:18px auto 0;padding:0 16px}.memberbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.memberactions{display:flex;gap:8px;flex-wrap:wrap}.memberbtn{border:1px solid var(--gold);border-radius:10px;padding:9px 13px;background:#fff;color:var(--g);font:inherit;font-size:13px;font-weight:bold;cursor:pointer}.memberbtn.primary{background:var(--g);color:#fff;border-color:var(--g)}.memberform{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);width:100%}.memberform.show{display:block}.memberform input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px;font:inherit}.membergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.memberstatus{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}.comment b{color:var(--g)}
 .banner{margin:55px 0 30px;text-align:center;padding:34px 20px;background:linear-gradient(120deg,#0d3025,#1d5b4b);color:#fff;border:1px solid var(--gold);border-radius:22px}
 .banner p{font-size:20px;line-height:2;color:#f2dfa5}
 footer{text-align:center;background:#09291f;color:#d9e3dc;padding:25px 12px;font-size:12px;line-height:2}
@@ -74,6 +75,7 @@ footer span{color:#f1d77d}
 <div class="tag">مساحة للكلمة الجميلة والمعنى الأجمل</div>
 </header>
 <nav><a href="#">الرئيسية</a><a href="#posts">المنشورات</a><a href="#wisdom">خواطر وحكم</a></nav>
+<section class="memberbar" aria-label="حساب العضو"><div class="memberbox"><div><strong id="memberGreeting">أهلاً بك في درر الكلام 🌿</strong><div class="muted" id="memberHint">سجّل حساباً لتظهر مشاركاتك باسمك.</div></div><div class="memberactions" id="memberActions"><button class="memberbtn" id="showLogin">تسجيل الدخول</button><button class="memberbtn primary" id="showRegister">إنشاء حساب</button></div><div class="memberform" id="memberForm"><div class="membergrid"><label>الاسم الظاهر<input id="memberName" maxlength="40" placeholder="اسمك" autocomplete="name"></label><label>البريد الإلكتروني<input id="memberEmail" type="email" autocomplete="email" placeholder="name@example.com"></label></div><label>كلمة المرور<input id="memberPassword" type="password" minlength="6" autocomplete="current-password" placeholder="6 أحرف على الأقل"></label><div class="memberactions"><button class="memberbtn primary" id="memberSubmit">دخول</button><button class="memberbtn" id="memberCancel">إلغاء</button></div><div class="memberstatus" id="memberStatus">يمكنك التصفح كزائر أيضاً.</div></div></div></section>
 <main>
 <section id="posts">
 <div class="head">
@@ -102,6 +104,7 @@ footer span{color:#f1d77d}
 </footer>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script>
 'use strict';
 
@@ -115,9 +118,10 @@ const firebaseConfig={
 const $=id=>document.getElementById(id);
 $('year').textContent=new Date().getFullYear();
 
-let db=null;
+let db=null,auth=null,currentUser=null,memberName='';
 let all=[];
 let cat='all';
+let memberMode='login';
 
 const samples=[
  {id:'sample1',title:'وقفة مع النفس',content:'الكلمة الطيبة لا تحتاج إلى مال، لكنها قد تصنع في القلب فرحاً لا يُقدّر بثمن.',category:'حكمة',status:'published'},
@@ -149,7 +153,9 @@ async function loadComments(id,el){
   s.forEach(d=>{
    const item=document.createElement('div');
    item.className='comment';
-   item.textContent=d.data().text||'';
+   const data=d.data();
+   const who=document.createElement('b');who.textContent=(data.authorName||'زائر')+' : ';
+   item.append(who,document.createTextNode(data.text||''));
    el.append(item);
   });
  }catch(e){
@@ -216,7 +222,8 @@ function render(){
   like.type='button';
   like.className='act';
 
-  const key='dorar-liked-'+p.id;
+  const likeIdentity=currentUser?currentUser.uid:anonId();
+  const key='dorar-liked-'+p.id+'-'+likeIdentity;
   let liked=localStorage.getItem(key)==='1';
   let likeCount=0;
 
@@ -238,7 +245,7 @@ function render(){
    like.textContent=liked?'♥ أعجبك':'♡ إعجاب';
 
    if(db&&!String(p.id).startsWith('sample')){
-    const lid=anonId();
+    const lid=currentUser?currentUser.uid:anonId();
     const ref=db.collection('posts').doc(p.id).collection('likes').doc(lid);
     try{
      if(liked){
@@ -324,7 +331,9 @@ function render(){
      await db.collection('posts').doc(p.id).collection('comments').add({
       text:commentText,
       createdAt:firebase.firestore.FieldValue.serverTimestamp(),
-      visitor:anonId().slice(0,8)
+      visitor:anonId().slice(0,8),
+      authorName:currentUser?(memberName||currentUser.email.split('@')[0]):'زائر',
+      ...(currentUser?{memberUid:currentUser.uid}:{})
      });
      inp.value='';
      await loadComments(p.id,listEl);
@@ -345,6 +354,45 @@ function render(){
  });
 }
 
+
+function setMemberStatus(message,bad=false){$('memberStatus').textContent=message;$('memberStatus').style.color=bad?'#b33b35':'var(--muted)'}
+function openMemberForm(mode){memberMode=mode;$('memberForm').classList.add('show');$('memberName').parentElement.style.display=mode==='register'?'block':'none';$('memberSubmit').textContent=mode==='register'?'إنشاء الحساب':'تسجيل الدخول';$('memberStatus').textContent=mode==='register'?'أنشئ حسابك بالبريد وكلمة المرور.':'أدخل بيانات حسابك.'}
+$('showLogin').onclick=()=>openMemberForm('login');$('showRegister').onclick=()=>openMemberForm('register');$('memberCancel').onclick=()=>{$('memberForm').classList.remove('show')};
+$('memberSubmit').onclick=async()=>{
+ const email=$('memberEmail').value.trim(),password=$('memberPassword').value,name=$('memberName').value.trim();
+ if(!email||!password)return setMemberStatus('اكتب البريد الإلكتروني وكلمة المرور.',true);
+ if(password.length<6)return setMemberStatus('كلمة المرور لازم تكون 6 أحرف على الأقل.',true);
+ $('memberSubmit').disabled=true;
+ try{
+  if(memberMode==='register'){
+   if(name.length<2)return setMemberStatus('اكتب اسماً من حرفين على الأقل.',true);
+   const cred=await auth.createUserWithEmailAndPassword(email,password);
+   await db.collection('members').doc(cred.user.uid).set({displayName:name,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+  $('memberForm').classList.remove('show');$('memberPassword').value='';
+ }catch(e){
+  const messages={'auth/email-already-in-use':'هذا البريد مسجّل من قبل. سجّل الدخول بدلاً من إنشاء حساب جديد.','auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/weak-password':'كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.','auth/user-not-found':'ما لقينا حساباً بهذا البريد.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/invalid-credential':'بيانات الدخول غير صحيحة.','auth/operation-not-allowed':'تسجيل البريد وكلمة المرور غير مفعّل في Firebase Authentication.'};
+  setMemberStatus(messages[e.code]||('تعذّر إكمال العملية: '+(e.code||e.message)),true);
+ }finally{$('memberSubmit').disabled=false}
+};
+async function updateMemberUI(user){
+ currentUser=user||null;
+ if(user){
+  try{const ref=db.collection('members').doc(user.uid),snap=await ref.get();if(snap.exists)memberName=snap.data().displayName||user.email.split('@')[0];else{memberName=user.email.split('@')[0];await ref.set({displayName:memberName,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}}catch(e){memberName=user.email.split('@')[0];console.warn('member profile:',e)}
+  $('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('memberHint').textContent='حسابك مسجّل، وتعليقاتك ستظهر باسمك.';$('memberActions').replaceChildren();const out=document.createElement('button');out.className='memberbtn';out.textContent='تسجيل الخروج';out.onclick=()=>auth.signOut();$('memberActions').append(out);
+ }else{
+  memberName='';$('memberGreeting').textContent='أهلاً بك في درر الكلام 🌿';$('memberHint').textContent='سجّل حساباً لتظهر مشاركاتك باسمك.';$('memberActions').replaceChildren();const login=document.createElement('button');login.className='memberbtn';login.textContent='تسجيل الدخول';login.onclick=()=>openMemberForm('login');const reg=document.createElement('button');reg.className='memberbtn primary';reg.textContent='إنشاء حساب';reg.onclick=()=>openMemberForm('register');$('memberActions').append(login,reg);
+ }
+ render();
+}
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function recordVisit(){
+ if(!db)return;const day=localDay(),visitor=anonId(),markId=visitor+'_'+day,mark=db.collection('siteVisitMarks').doc(markId),summary=db.collection('siteStats').doc('summary');
+ try{await db.runTransaction(async tx=>{const seen=await tx.get(mark);if(seen.exists)return;const snap=await tx.get(summary);const old=snap.exists?snap.data():{totalVisits:0,todayVisits:0,day};const same=old.day===day;tx.set(mark,{day,createdAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(summary,{totalVisits:(Number(old.totalVisits)||0)+1,todayVisits:same?(Number(old.todayVisits)||0)+1:1,day,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})})}catch(e){console.warn('visit counter unavailable:',e)}
+}
+
 $('search').addEventListener('input',render);
 
 $('filters').addEventListener('click',e=>{
@@ -360,6 +408,9 @@ setInterval(render,60000);
 try{
  firebase.initializeApp(firebaseConfig);
  db=firebase.firestore();
+ auth=firebase.auth();
+ auth.onAuthStateChanged(updateMemberUI);
+ recordVisit();
  db.collection('posts').onSnapshot(s=>{
   all=s.docs.map(d=>({id:d.id,...d.data()}))
    .sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));

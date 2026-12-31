@@ -1,27 +1,8 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123f35"><title>إدارة درر الكلام</title><style>
-:root{--g:#123f35;--g2:#1d5b4b;--gold:#d8b86a;--bg:#f4f6f2;--ink:#24332e;--line:#e4dcc6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}header{background:linear-gradient(120deg,#061f18,var(--g2));color:#fff;padding:18px max(16px,calc((100% - 1120px)/2));border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{color:#f3d987;font-size:22px}a{color:inherit}main{max-width:1120px;margin:22px auto;padding:0 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 7px 25px #193a2810}h2{margin:0 0 15px;color:var(--g);font-size:20px}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #d8ddcf;border-radius:11px;padding:12px;background:#fff;color:var(--ink)}textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer}.gold{background:linear-gradient(120deg,#f1d77d,#c49b3d);color:#183322}.soft{background:#edf2eb;color:var(--g)}.danger{background:#fff0ed;color:#a33c36}button:disabled{opacity:.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f5f7f1;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{display:block;color:var(--g);font-size:24px;margin-top:5px}.hint{font-size:12px;color:#718078;line-height:1.8}.hidden{display:none!important}#loginPanel{max-width:430px;margin:8vh auto}#status,#loginStatus{font-size:13px;line-height:1.8;margin-top:10px;overflow-wrap:anywhere}.post{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px;border-radius:13px;margin-top:10px}.post img{width:62px;height:62px;object-fit:cover;border-radius:9px}.postmain{flex:1;min-width:0}.postmain b{display:block;color:var(--g)}.postmain small{display:block;color:#718078;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}.preview{
-  width:100%;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:10px;
-  background:#f4f6f2;
-  border-radius:12px;
-}
-
-.preview img{
-  display:block;
-  width:auto;
-  height:auto;
-  max-width:100%;
-  max-height:none;
-  aspect-ratio:4 / 5;
-  object-fit:contain;
-  border-radius:8px;
-}}.factory{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}.canvaswrap{background:#e8e7df;padding:10px;border-radius:14px;text-align:center}.canvaswrap canvas{width:100%;height:auto;max-width:300px;border-radius:8px;box-shadow:0 8px 25px #0002}.pill{display:inline-block;background:#f7f1df;color:#8b6a24;border-radius:20px;padding:5px 9px;font-size:11px}@media(max-width:720px){.factory{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}@media(max-width:520px){header{padding:14px}.panel{padding:14px}.post{flex-wrap:wrap}.actions{width:100%}}
+:root{--g:#123f35;--g2:#1d5b4b;--gold:#d8b86a;--bg:#f4f6f2;--ink:#24332e;--line:#e4dcc6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,textarea,select{font:inherit}header{background:linear-gradient(120deg,#061f18,var(--g2));color:#fff;padding:18px max(16px,calc((100% - 1120px)/2));border-bottom:3px solid var(--gold);display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{color:#f3d987;font-size:22px}a{color:inherit}main{max-width:1120px;margin:22px auto;padding:0 14px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 7px 25px #193a2810}h2{margin:0 0 15px;color:var(--g);font-size:20px}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}input,textarea,select{width:100%;border:1px solid #d8ddcf;border-radius:11px;padding:12px;background:#fff;color:var(--ink)}textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--g);color:#fff;font-weight:bold;cursor:pointer}.gold{background:linear-gradient(120deg,#f1d77d,#c49b3d);color:#183322}.soft{background:#edf2eb;color:var(--g)}.danger{background:#fff0ed;color:#a33c36}button:disabled{opacity:.55}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#f5f7f1;border:1px solid var(--line);border-radius:13px;padding:14px}.stat b{display:block;color:var(--g);font-size:24px;margin-top:5px}.hint{font-size:12px;color:#718078;line-height:1.8}.hidden{display:none!important}#loginPanel{max-width:430px;margin:8vh auto}#status,#loginStatus{font-size:13px;line-height:1.8;margin-top:10px;overflow-wrap:anywhere}.post{display:flex;align-items:center;gap:12px;border:1px solid var(--line);padding:12px;border-radius:13px;margin-top:10px}.post img{width:62px;height:62px;object-fit:cover;border-radius:9px}.postmain{flex:1;min-width:0}.postmain b{display:block;color:var(--g)}.postmain small{display:block;color:#718078;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{padding:8px 10px;font-size:12px}.preview img{width:100%;max-width:180px;max-height:180px;object-fit:contain;border-radius:10px;margin-top:7px}.factory{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}.canvaswrap{background:#e8e7df;padding:10px;border-radius:14px;text-align:center}.canvaswrap canvas{width:100%;height:auto;max-width:300px;border-radius:8px;box-shadow:0 8px 25px #0002}.pill{display:inline-block;background:#f7f1df;color:#8b6a24;border-radius:20px;padding:5px 9px;font-size:11px}@media(max-width:720px){.factory{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}@media(max-width:520px){header{padding:14px}.panel{padding:14px}.post{flex-wrap:wrap}.actions{width:100%}}
 </style></head><body><header><div><strong>✦ درر الكلام</strong><div class="hint" style="color:#e8e0c8">لوحة الإدارة الذكية — أخضر ملكي وذهبي</div></div><a href="/">عرض الموقع ↗</a></header><main>
 <section id="loginPanel" class="panel"><h2>تسجيل دخول المدير</h2><label>البريد الإلكتروني</label><input id="email" type="email" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn" class="btn gold" style="margin-top:14px;width:100%">دخول إلى لوحة التحكم</button><div id="loginStatus" class="hint">استخدم حساب المدير المسجّل في Firebase.</div></section>
-<section id="dashboard" class="hidden"><section class="panel"><div class="row"><div><h2 style="margin:0">أهلاً بك في إدارة الموقع</h2><div class="hint">إدارة المنشورات، مصنع الصور، والجدولة من مكان واحد.</div></div><button id="logoutBtn" class="btn soft" style="flex:0 0 auto">تسجيل الخروج</button></div><div class="stats" style="margin-top:16px"><div class="stat">كل المنشورات<b id="totalCount">0</b></div><div class="stat">المنشورة<b id="publishedCount">0</b></div><div class="stat">المسودات<b id="draftCount">0</b></div><div class="stat">المجدولة<b id="scheduledCount">0</b></div></div></section>
+<section id="dashboard" class="hidden"><section class="panel"><div class="row"><div><h2 style="margin:0">أهلاً بك في إدارة الموقع</h2><div class="hint">إدارة المنشورات، مصنع الصور، والجدولة من مكان واحد.</div></div><button id="logoutBtn" class="btn soft" style="flex:0 0 auto">تسجيل الخروج</button></div><div class="stats" style="margin-top:16px"><div class="stat">كل المنشورات<b id="totalCount">0</b></div><div class="stat">المنشورة<b id="publishedCount">0</b></div><div class="stat">المسودات<b id="draftCount">0</b></div><div class="stat">المجدولة<b id="scheduledCount">0</b></div><div class="stat">إجمالي الزيارات<b id="totalVisits">—</b></div><div class="stat">زيارات اليوم<b id="todayVisits">—</b></div><div class="stat">الأعضاء<b id="membersCount">—</b></div></div><div class="hint" style="margin-top:9px">الزيارة تُحتسب مرة واحدة لكل جهاز في اليوم. الأرقام تقريبية وليست بديلاً عن Google Analytics.</div></section>
 <section class="panel"><h2>مصنع الصور الذكي ✨</h2><div class="hint">اكتب النص، اختر القالب، ثم أنشئ صورة جاهزة للنشر — بدون اشتراك أو خدمة خارجية.</div><div class="factory"><div><label>النص الذي سيظهر على الصورة</label><textarea id="factoryText" maxlength="600" placeholder="اكتب الحكمة أو العبارة هنا..."></textarea><div class="grid"><div><label>التصميم</label><select id="design"><option value="green">أخضر ملكي وذهبي</option><option value="dark">أسود وذهبي</option><option value="cream">كريمي كلاسيكي</option><option value="forest">غابة زمردية</option></select></div><div><label>توقيع الصورة</label><input id="signature" value="درر الكلام"></div></div><div class="row" style="margin-top:12px"><button id="makeImage" class="btn gold">صناعة الصورة</button><button id="downloadImage" class="btn soft" disabled>تنزيل الصورة</button><button id="useImage" class="btn soft" disabled>استخدامها بالمنشور</button></div><div id="factoryStatus" class="hint"></div></div><div class="canvaswrap"><canvas id="quoteCanvas" width="900" height="1125"></canvas><div class="hint">معاينة الصورة — مقاس 4:5 مناسب للمنشورات</div></div></div></section>
 <section class="panel"><h2 id="formTitle">إضافة منشور جديد</h2><input id="postId" type="hidden"><label>عنوان المنشور</label><input id="title" maxlength="140" placeholder="عنوان جميل"><div class="grid"><div><label>التصنيف</label><select id="category"><option>حكمة</option><option>خاطرة</option><option>اقتباس</option><option>دعاء</option><option>منوعات</option></select></div><div><label>حالة المنشور</label><select id="statusSelect"><option value="published">منشور الآن</option><option value="draft">مسودة</option><option value="scheduled">نشر مجدول</option></select></div></div><div id="scheduleWrap" class="hidden"><label>موعد النشر</label><input id="publishAt" type="datetime-local"><div class="hint">المنشور سيظهر تلقائياً على الموقع عند حلول الموعد، حتى لو لم تكن لوحة الأدمن مفتوحة. لا يحتاج وظيفة مدفوعة.</div></div><label>رمز صغير (اختياري)</label><input id="iconText" maxlength="8" placeholder="✦ أو 🌿"><label>نص المنشور</label><textarea id="content" maxlength="20000" placeholder="اكتب النص..."></textarea><div class="grid"><div><label>الصورة الرئيسية</label><input id="imageFile" type="file" accept="image/*"><div id="imagePreview" class="preview"></div></div><div><label>صورة الأيقونة</label><input id="iconFile" type="file" accept="image/*"><div id="iconPreview" class="preview"></div></div></div><p class="hint">تُضغط الصور وتحفظ داخل وثيقة المنشور في Firestore لتجنب الحاجة إلى Firebase Storage. احرص على أن تكون الصورة خفيفة.</p><div class="row"><button id="saveBtn" class="btn gold">حفظ المنشور</button><button id="resetBtn" class="btn soft">تفريغ الحقول</button></div><div id="status"></div></section>
 <section class="panel"><div class="row"><h2 style="margin:0;flex:1">إدارة المنشورات</h2><input id="adminSearch" placeholder="ابحث عن منشور..."></div><div id="postsList" class="hint">جاري التحميل...</div></section></section></main>
@@ -31,166 +12,13 @@ function msg(id,s,bad=false){$(id).textContent=s;$(id).style.color=bad?'#b33b35'
 $('statusSelect').onchange=()=> $('scheduleWrap').classList.toggle('hidden',$('statusSelect').value!=='scheduled');async function compress(file,icon){if(!file)return null;if(!file.type.startsWith('image/'))throw Error('الملف ليس صورة.');const u=URL.createObjectURL(file);try{const im=new Image();await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no(Error('تعذرت قراءة الصورة'));im.src=u});const limit=icon?24000:120000;let scale=Math.min(1,(icon?220:620)/Math.max(im.naturalWidth,im.naturalHeight));let blob=null;for(let pass=0;pass<6;pass++){const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*scale));c.height=Math.max(1,Math.round(im.naturalHeight*scale));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);for(let q=.62;q>=.18;q-=.08){blob=await new Promise(r=>c.toBlob(r,'image/jpeg',q));if(blob&&blob.size<=limit)break}if(blob&&blob.size<=limit)break;scale*=.78}if(!blob||blob.size>limit)throw Error('تعذر ضغط الصورة للحجم الآمن؛ جرّب صورة أبسط.');return await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=no;fr.readAsDataURL(blob)})}finally{URL.revokeObjectURL(u)}}
 function preview(id,box){$(id).addEventListener('change',()=>{const f=$(id).files[0];$(box).replaceChildren();if(f){const im=document.createElement('img');im.src=URL.createObjectURL(f);$(box).append(im)}})}preview('imageFile','imagePreview');preview('iconFile','iconPreview');function show(user){const yes=user&&user.uid===ADMIN_UID;$('loginPanel').classList.toggle('hidden',!!yes);$('dashboard').classList.toggle('hidden',!yes);if(yes)start()}
 $('loginBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||!password)return msg('loginStatus','اكتب البريد وكلمة المرور.',true);$('loginBtn').disabled=true;msg('loginStatus','جاري تسجيل الدخول...');try{await auth.signInWithEmailAndPassword(email,password)}catch(e){msg('loginStatus','فشل الدخول: '+(e.code||e.message),true)}finally{$('loginBtn').disabled=false}};$('password').addEventListener('keydown',e=>{if(e.key==='Enter')$('loginBtn').click()});$('logoutBtn').onclick=()=>auth.signOut();$('resetBtn').onclick=reset;$('adminSearch').oninput=render;
-function start(){if(unsub)unsub();unsub=db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$('totalCount').textContent=posts.length;$('publishedCount').textContent=posts.filter(p=>p.status==='published'||!p.status).length;$('draftCount').textContent=posts.filter(p=>p.status==='draft').length;$('scheduledCount').textContent=posts.filter(p=>p.status==='scheduled').length;render()},e=>msg('status','تعذّر تحميل المنشورات: '+(e.code||e.message),true))}
+function loadAudienceStats(){db.collection('siteStats').doc('summary').get().then(s=>{const d=s.exists?s.data():{};$('totalVisits').textContent=Number(d.totalVisits||0).toLocaleString('ar');$('todayVisits').textContent=Number(d.todayVisits||0).toLocaleString('ar')}).catch(()=>{$('totalVisits').textContent='—';$('todayVisits').textContent='—'});db.collection('members').get().then(s=>$('membersCount').textContent=s.size.toLocaleString('ar')).catch(()=>{$('membersCount').textContent='—'})}
+function start(){loadAudienceStats();if(unsub)unsub();unsub=db.collection('posts').onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));$('totalCount').textContent=posts.length;$('publishedCount').textContent=posts.filter(p=>p.status==='published'||!p.status).length;$('draftCount').textContent=posts.filter(p=>p.status==='draft').length;$('scheduledCount').textContent=posts.filter(p=>p.status==='scheduled').length;render()},e=>msg('status','تعذّر تحميل المنشورات: '+(e.code||e.message),true))}
 function render(){$('postsList').replaceChildren();const q=$('adminSearch').value.trim().toLowerCase();const found=posts.filter(p=>(String(p.title||'')+' '+String(p.content||'')).toLowerCase().includes(q));if(!found.length){$('postsList').textContent='لا توجد منشورات مطابقة.';return}found.forEach(p=>{const el=document.createElement('div');el.className='post';if(p.imageUrl){const im=document.createElement('img');im.src=p.imageUrl;el.append(im)}const m=document.createElement('div');m.className='postmain';const b=document.createElement('b');b.textContent=p.title||'بدون عنوان';const sm=document.createElement('small');const date=p.publishAt?.toDate?.()?.toLocaleString('ar')||'';sm.textContent=(p.status==='draft'?'مسودة':p.status==='scheduled'?'مجدول '+date:'منشور')+' • '+(p.content||'');m.append(b,sm);const a=document.createElement('div');a.className='actions';const edit=document.createElement('button');edit.className='btn soft';edit.textContent='تعديل';edit.onclick=()=>editOne(p);const del=document.createElement('button');del.className='btn danger';del.textContent='حذف';del.onclick=()=>remove(p);a.append(edit,del);el.append(m,a);$('postsList').append(el)})}
 function editOne(p){$('postId').value=p.id;$('title').value=p.title||'';$('content').value=p.content||'';$('category').value=p.category||'حكمة';$('statusSelect').value=p.status||'published';$('scheduleWrap').classList.toggle('hidden',p.status!=='scheduled');$('publishAt').value=p.publishAt?.toDate?new Date(p.publishAt.toDate().getTime()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'';$('iconText').value=p.iconText||'';imageCurrent=p.imageUrl||'';iconCurrent=p.iconUrl||'';$('imageFile').value='';$('iconFile').value='';$('imagePreview').replaceChildren();$('iconPreview').replaceChildren();[[imageCurrent,'imagePreview'],[iconCurrent,'iconPreview']].forEach(([u,id])=>{if(u){const im=document.createElement('img');im.src=u;$(id).append(im)}});$('formTitle').textContent='تعديل المنشور';$('saveBtn').textContent='حفظ التعديلات';window.scrollTo({top:0,behavior:'smooth'})}
 $('saveBtn').onclick=async()=>{const title=$('title').value.trim(),content=$('content').value.trim(),status=$('statusSelect').value;if(!title||!content)return msg('status','العنوان والنص مطلوبان.',true);if(status==='scheduled'&&!$('publishAt').value)return msg('status','حدد موعد النشر أولاً.',true);const btn=$('saveBtn');btn.disabled=true;msg('status','جاري تجهيز الصور والحفظ...');try{const img=$('imageFile').files[0]?await compress($('imageFile').files[0],false):imageCurrent;const ico=$('iconFile').files[0]?await compress($('iconFile').files[0],true):iconCurrent;const id=$('postId').value;const data={title,content,category:$('category').value,status,iconText:$('iconText').value.trim(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};if(img)data.imageUrl=img;else if(id)data.imageUrl=firebase.firestore.FieldValue.delete();if(ico)data.iconUrl=ico;else if(id)data.iconUrl=firebase.firestore.FieldValue.delete();if(status==='scheduled')data.publishAt=firebase.firestore.Timestamp.fromDate(new Date($('publishAt').value));else if(id)data.publishAt=firebase.firestore.FieldValue.delete();if(id)await db.collection('posts').doc(id).update(data);else{data.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection('posts').add(data)}reset();msg('status','تم الحفظ بنجاح ✓')}catch(e){msg('status','لم يتم الحفظ: '+(e.code||e.message),true)}finally{btn.disabled=false}};async function remove(p){if(!confirm('تأكيد حذف هذا المنشور؟'))return;try{await db.collection('posts').doc(p.id).delete();msg('status','تم الحذف.')}catch(e){msg('status','فشل الحذف: '+(e.code||e.message),true)}}
-
-// Canvas quote factory - improved layout
-function rounded(ctx,x,y,w,h,r){
-  ctx.beginPath();
-  ctx.roundRect(x,y,w,h,r);
-}
-
-function makeQuote(){
-  const text=$('factoryText').value.trim();
-  if(!text) return msg('factoryStatus','اكتب النص أولاً.',true);
-
-  const c=$('quoteCanvas');
-  const x=c.getContext('2d');
-
-  // جودة وأبعاد الصورة
-  c.width=1080;
-  c.height=1350;
-
-  const pal={
-    green:['#092a20','#1c5a45','#d9bb70','#fff8e6'],
-    dark:['#111313','#272a25','#e1bf69','#fff7e2'],
-    cream:['#eee5d1','#f8f2e5','#97712d','#34291b'],
-    forest:['#062d28','#0c4c3e','#d7b765','#f8f4e8']
-  }[$('design').value];
-
-  const g=x.createLinearGradient(0,0,1080,1350);
-  g.addColorStop(0,pal[0]);
-  g.addColorStop(1,pal[1]);
-  x.fillStyle=g;
-  x.fillRect(0,0,1080,1350);
-
-  // الإطار
-  x.strokeStyle=pal[2];
-  x.lineWidth=4;
-  rounded(x,38,38,1004,1274,28);
-  x.stroke();
-
-  x.lineWidth=1.5;
-  rounded(x,56,56,968,1238,20);
-  x.stroke();
-
-  // العنوان
-  x.textAlign='center';
-  x.textBaseline='middle';
-  x.fillStyle=pal[2];
-  x.font='bold 38px Tahoma';
-  x.fillText(
-    '✦  '+($('signature').value.trim()||'درر الكلام')+'  ✦',
-    540,170
-  );
-
-  x.font='38px Tahoma';
-  x.fillText('❧',540,275);
-
-  // تقسيم النص تلقائياً
-  const maxWidth=850;
-  const words=text.replace(/\n/g,' \n ').split(/\s+/);
-  let fontSize=58;
-  let lines=[];
-
-  function wrap(){
-    lines=[];
-    x.font='bold '+fontSize+'px Tahoma';
-    let line='';
-
-    for(const word of words){
-      if(word==='\n'){
-        if(line) lines.push(line);
-        line='';
-        continue;
-      }
-
-      const test=line?line+' '+word:word;
-
-      if(x.measureText(test).width>maxWidth && line){
-        lines.push(line);
-        line=word;
-      }else{
-        line=test;
-      }
-    }
-
-    if(line) lines.push(line);
-  }
-
-  // تصغير الخط حتى يناسب النص المساحة
-  do{
-    wrap();
-    const lineHeight=fontSize*1.65;
-    if(lines.length*lineHeight<=650) break;
-    fontSize-=2;
-  }while(fontSize>=30);
-
-  wrap();
-
-  const lineHeight=fontSize*1.65;
-  const blockHeight=lines.length*lineHeight;
-  const startY=690-blockHeight/2;
-
-  x.fillStyle=pal[3];
-  x.font='bold '+fontSize+'px Tahoma';
-  x.textAlign='center';
-  x.textBaseline='middle';
-
-  lines.forEach((line,i)=>{
-    x.fillText(line,540,startY+i*lineHeight,maxWidth);
-  });
-
-  // الزخرفة السفلية
-  x.strokeStyle=pal[2];
-  x.lineWidth=2;
-  x.beginPath();
-  x.moveTo(350,1120);
-  x.lineTo(730,1120);
-  x.stroke();
-
-  x.font='28px Tahoma';
-  x.fillStyle=pal[2];
-  x.fillText('كلمات تلامس القلب',540,1180);
-
-  generatedData=c.toDataURL('image/jpeg',0.88);
-
-  $('downloadImage').disabled=false;
-  $('useImage').disabled=false;
-
-  msg('factoryStatus','تم إنشاء الصورة بجودة عالية وتنسيق متوازن ✓');
-}
-
-$('makeImage').onclick=makeQuote;
-
-$('downloadImage').onclick=()=>{
-  if(!generatedData)return;
-  const a=document.createElement('a');
-  a.href=generatedData;
-  a.download='dorar-alkalam-quote.jpg';
-  a.click();
-};
-
-$('useImage').onclick=()=>{
-  if(!generatedData)return;
-
-  imageCurrent=generatedData;
-  $('imagePreview').replaceChildren();
-
-  const im=document.createElement('img');
-  im.src=generatedData;
-  $('imagePreview').append(im);
-
-  $('title').value=$('title').value||
-    $('factoryText').value.trim().slice(0,80);
-
-  $('content').value=$('content').value||
-    $('factoryText').value.trim();
-
-  $('status').textContent='تم إرفاق صورة المصنع بالمنشور. اضغط حفظ المنشور.';
-  $('formTitle').scrollIntoView({behavior:'smooth'});
-};
+// Canvas quote factory
+function rounded(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}function makeQuote(){const text=$('factoryText').value.trim();if(!text)return msg('factoryStatus','اكتب النص أولاً.',true);const c=$('quoteCanvas'),x=c.getContext('2d'),pal={green:['#092a20','#1c5a45','#d9bb70','#fff8e6'],dark:['#111313','#272a25','#e1bf69','#fff7e2'],cream:['#eee5d1','#f8f2e5','#97712d','#34291b'],forest:['#062d28','#0c4c3e','#d7b765','#f8f4e8']}[$('design').value];const g=x.createLinearGradient(0,0,900,1125);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);x.fillStyle=g;x.fillRect(0,0,900,1125);x.strokeStyle=pal[2];x.lineWidth=4;rounded(x,38,38,824,1049,28);x.stroke();x.lineWidth=1.5;rounded(x,55,55,790,1015,20);x.stroke();x.fillStyle=pal[2];x.textAlign='center';x.font='bold 34px Tahoma';x.fillText('✦  '+($('signature').value.trim()||'درر الكلام')+'  ✦',450,170);x.font='30px Tahoma';x.fillText('❧',450,245);x.fillStyle=pal[3];const words=text.split(/\s+/);let lines=[],line='';x.font='bold 47px Tahoma';const max=690;for(const w of words){const test=line?line+' '+w:w;if(x.measureText(test).width>max&&line){lines.push(line);line=w}else line=test}if(line)lines.push(line);const lineH=76,maxLines=8;if(lines.length>maxLines)lines=lines.slice(0,maxLines);let y=(1125-(lines.length*lineH))/2+65;lines.forEach(t=>{x.fillText(t,450,y);y+=lineH});x.strokeStyle=pal[2];x.lineWidth=2;x.beginPath();x.moveTo(300,930);x.lineTo(600,930);x.stroke();x.font='24px Tahoma';x.fillStyle=pal[2];x.fillText('كلمات تلامس القلب',450,985);generatedData=c.toDataURL('image/jpeg',.32);$('downloadImage').disabled=false;$('useImage').disabled=false;msg('factoryStatus','الصورة جاهزة! يمكنك تنزيلها أو إضافتها للمنشور.')}
+$('makeImage').onclick=makeQuote;$('downloadImage').onclick=()=>{if(!generatedData)return;const a=document.createElement('a');a.href=generatedData;a.download='dorar-alkalam-quote.jpg';a.click()};$('useImage').onclick=()=>{imageCurrent=generatedData;$('imagePreview').replaceChildren();const im=document.createElement('img');im.src=generatedData;$('imagePreview').append(im);$('title').value=$('title').value||$('factoryText').value.trim().slice(0,80);$('content').value=$('content').value||$('factoryText').value.trim();$('status').textContent='تم إرفاق صورة المصنع بالمنشور. اضغط حفظ المنشور.';document.getElementById('formTitle').scrollIntoView({behavior:'smooth'})};
 try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u&&u.uid!==ADMIN_UID){auth.signOut().then(()=>msg('loginStatus','هذا الحساب ليس UID المدير المصرّح له.',true));show(null)}else show(u)})}catch(e){msg('loginStatus','خطأ تهيئة Firebase: '+e.message,true);$('loginBtn').disabled=true}
 </script></body></html>
