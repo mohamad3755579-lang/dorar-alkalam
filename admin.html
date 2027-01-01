@@ -60,8 +60,10 @@ async function loadMembers(){
  if(currentRole!=='admin')return;
  const list=$('membersList');list.textContent='جاري تحميل الأعضاء...';$('memberCountLine').textContent='';
  try{
-  const [snap,staffSnap]=await Promise.all([db.collection('members').get(),db.collection('staffRoles').get()]);
-  const staff=new Map(staffSnap.docs.map(x=>[x.id,x.data()]));
+  const snap=await db.collection('members').get();
+  let staff=new Map();
+  try{const staffSnap=await db.collection('staffRoles').get();staff=new Map(staffSnap.docs.map(x=>[x.id,x.data()]));}
+  catch(staffError){console.warn('تعذرت قراءة رتب المشرفين؛ سيتم عرض الأعضاء دون تفاصيل الرتب:',staffError.code||staffError.message);}
   const q=($('memberSearch').value||'').trim().toLowerCase();
   const docs=snap.docs.map(d=>({doc:d,data:d.data()})).filter(x=>{
    const n=String(x.data.displayName||'').toLowerCase();
