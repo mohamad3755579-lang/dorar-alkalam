@@ -14,6 +14,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -24,13 +28,15 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -type f -name sdkmanager | sort -V | tail -n 1)
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Create Android project
         shell: bash
@@ -115,7 +121,6 @@ jobs:
               @Override
               public void onCreate(Bundle state) {
                   super.onCreate(state);
-
                   getWindow().setStatusBarColor(0xFF123F35);
                   getWindow().setNavigationBarColor(0xFF123F35);
 
@@ -125,7 +130,6 @@ jobs:
                   web.getSettings().setDatabaseEnabled(true);
                   web.setWebViewClient(new WebViewClient());
                   web.setWebChromeClient(new WebChromeClient());
-
                   setContentView(web);
                   web.loadUrl("https://dorar-alkalam-80615.web.app/");
               }
@@ -142,7 +146,10 @@ jobs:
           EOF
 
       - name: Build APK
-        run: gradle assembleDebug
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.9'
+          arguments: assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
