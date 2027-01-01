@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f35">
+<meta name="description" content="درر الكلام — حكم وخواطر وكلمات تلامس القلب">
+<title>درر الكلام | كلمات تلامس القلب</title>
+<style>
+:root{--g:#123f35;--g2:#1d5b4b;--gold:#d8b86a;--cream:#f6f3e9;--ink:#24332e;--muted:#758078;--line:#e7dfca}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.top{min-height:66px;background:#09291f;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1120px)/2));border-bottom:2px solid var(--gold)}
+.brand{font-weight:bold;font-size:21px;color:#f3d987;text-decoration:none}
+.top a:last-child{color:#f3d987;text-decoration:none;font-size:14px}
+.hero{padding:58px 18px 54px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 0,#2a6954,#123f35 55%,#09271e);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:'✧';position:absolute;color:#d8b86a55;font-size:150px;pointer-events:none}
+.hero:before{right:5%;top:5%}
+.hero:after{left:6%;bottom:-45px}
+.orn{color:var(--gold);font-size:25px}
+.hero h1{font-size:clamp(34px,6vw,58px);color:#f1d77d;margin:12px 0}
+.hero p{line-height:2;font-size:17px;margin:0 auto 18px}
+.tag{display:inline-block;border:1px solid #d8b86a88;color:#f1d77d;border-radius:30px;padding:9px 18px;font-size:13px}
+nav{display:flex;justify-content:center;gap:26px;padding:15px;background:#fff;border-bottom:1px solid var(--line)}
+nav a{color:var(--g);text-decoration:none;font-weight:bold;font-size:14px}
+main{max-width:1120px;margin:34px auto;padding:0 16px}
+.head{text-align:center;margin-bottom:22px}
+.eyebrow{color:#b18b36;font-size:12px;font-weight:bold}
+.head h2{color:var(--g);font-size:29px;margin:8px}
+.muted{color:var(--muted);font-size:13px}
+.tools{max-width:580px;margin:20px auto}
+.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:14px 17px;font:inherit;background:#fff;outline:none}
+.search:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b86a25}
+.filters{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:15px 0 24px}
+.filters button,.act{border:1px solid var(--line);background:#fff;color:var(--g);border-radius:25px;padding:9px 16px;font:inherit;cursor:pointer;transition:.2s ease}
+.filters button:hover,.act:hover{border-color:var(--gold);background:#fbf6e8}
+.filters button.active{background:var(--g);color:#fff;border-color:var(--g)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.card{position:relative;background:#fff;border:1px solid rgba(216,184,106,.65);border-radius:22px;overflow:hidden;box-shadow:0 8px 25px rgba(18,63,53,.09);display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 32px rgba(18,63,53,.16)}
+.mainimg{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#e9e3d1}
+.cardbody{padding:17px;display:flex;flex-direction:column;flex:1}
+.cardtop{display:flex;align-items:center;justify-content:space-between}
+.symbol{color:#c39b40;font-size:20px}
+.cat{font-size:11px;background:#f7f1df;color:#8c6b22;border-radius:20px;padding:6px 10px}
+.card h3{color:var(--g);font-size:19px;margin:12px 0 8px}
+.card p{line-height:1.9;font-size:14px;margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto;border-top:1px solid #f0ecdf;padding-top:12px}
+.act{font-size:12px;padding:7px 12px}
+.act.liked{background:#fff0ef;color:#b43e48;border-color:#f4c9c7}
+.comments{margin-top:12px;background:#faf9f4;padding:10px;border-radius:12px}
+.comments form{display:flex;gap:6px;margin-top:8px}
+.comments input{min-width:0;flex:1;border:1px solid var(--line);border-radius:9px;padding:9px;font:inherit;outline:none}
+.comments input:focus{border-color:var(--gold)}
+.comments button{border:0;border-radius:9px;background:var(--g);color:#fff;padding:8px 12px;cursor:pointer}
+.comments button:disabled{opacity:.6}
+.comment{font-size:12px;line-height:1.7;border-bottom:1px solid #eee8d8;padding:6px 0;overflow-wrap:anywhere}
+.empty,.loading{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted)}
+.memberbar{max-width:1120px;margin:18px auto 0;padding:0 16px}.memberbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.memberactions{display:flex;gap:8px;flex-wrap:wrap}.memberbtn{border:1px solid var(--gold);border-radius:10px;padding:9px 13px;background:#fff;color:var(--g);font:inherit;font-size:13px;font-weight:bold;cursor:pointer}.memberbtn.primary{background:var(--g);color:#fff;border-color:var(--g)}.memberform{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);width:100%}.memberform.show{display:block}.memberform input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;margin:5px 0 9px;font:inherit}.membergrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.memberstatus{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.7}.comment b{color:var(--g)}
+.profile-panel{display:none;max-width:1120px;margin:14px auto 0;padding:0 16px}.profile-panel.open{display:block}.profile-card{background:#fff;border:1px solid var(--gold);border-radius:18px;padding:18px;box-shadow:0 8px 24px #123f350d}.profile-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.profile-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--g),var(--g2));border:2px solid var(--gold);color:#f5dc91;font-size:23px;font-weight:bold}.profile-head h2{margin:0;color:var(--g);font-size:20px}.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0}.profile-stat{background:#f8f6ee;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.profile-stat b{display:block;color:var(--g);font-size:23px;margin-top:5px}.profile-edit{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.profile-edit input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit}.profile-activity{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.profile-activity h3{color:var(--g);font-size:15px}.profile-item{padding:9px 0;border-bottom:1px solid #f0ecdf;font-size:13px;line-height:1.7}.profile-note{font-size:11px;color:var(--muted);line-height:1.7}
+@media(max-width:560px){.profile-stats{grid-template-columns:1fr 1fr}.profile-stat:last-child{grid-column:1/-1}}
+
+.banner{margin:55px 0 30px;text-align:center;padding:34px 20px;background:linear-gradient(120deg,#0d3025,#1d5b4b);color:#fff;border:1px solid var(--gold);border-radius:22px}
+.banner p{font-size:20px;line-height:2;color:#f2dfa5}
+footer{text-align:center;background:#09291f;color:#d9e3dc;padding:25px 12px;font-size:12px;line-height:2}
+footer span{color:#f1d77d}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:42px 15px}.top{padding:0 14px}nav{gap:15px}.card h3{font-size:18px}}
+
+.community-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}.community-user{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:12px;background:#fff}.community-user .profile-avatar{width:42px;height:42px;min-width:42px;font-size:17px}.community-user .who{min-width:0;flex:1}.community-user .who b{display:block;color:var(--g);overflow-wrap:anywhere}.community-user .who small{color:var(--muted)}.community-user button{font-size:11px;padding:7px 9px}.social-row{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}.social-row button{margin-inline-start:6px}
+</style>
+</head>
+<body>
+<div class="top"><a class="brand" href="#">✦ درر الكلام</a><a href="/admin.html">لوحة الإدارة ↗</a></div>
+<header class="hero">
+<div class="orn">✧ ✦ ✧</div>
+<h1>درر الكلام</h1>
+<p>كلمات تلامس القلب، وحِكم تنير الطريق،<br>وخواطر تبقى معنا مهما مرّ الزمن.</p>
+<div class="tag">مساحة للكلمة الجميلة والمعنى الأجمل</div>
+</header>
+<nav><a href="#">الرئيسية</a><a href="#posts">المنشورات</a><a href="#wisdom">خواطر وحكم</a></nav>
+<section class="memberbar" aria-label="حساب العضو"><div class="memberbox"><div><strong id="memberGreeting">أهلاً بك في درر الكلام 🌿</strong><div class="muted" id="memberHint">سجّل حساباً لتظهر مشاركاتك باسمك.</div></div><div class="memberactions" id="memberActions"><button class="memberbtn" id="showLogin">تسجيل الدخول</button><button class="memberbtn primary" id="showRegister">إنشاء حساب</button></div><div class="memberform" id="memberForm"><div class="membergrid"><label>الاسم الظاهر<input id="memberName" maxlength="40" placeholder="اسمك" autocomplete="name"></label><label>البريد الإلكتروني<input id="memberEmail" type="email" autocomplete="email" placeholder="name@example.com"></label></div><label>كلمة المرور<input id="memberPassword" type="password" minlength="6" autocomplete="current-password" placeholder="6 أحرف على الأقل"></label><div class="memberactions"><button class="memberbtn primary" id="memberSubmit">دخول</button><button class="memberbtn" id="memberCancel">إلغاء</button></div><div class="memberstatus" id="memberStatus">يمكنك التصفح كزائر أيضاً.</div></div></div></section>
+<section id="profilePanel" class="profile-panel" aria-label="الملف الشخصي"><div class="profile-card">
+ <div class="profile-head"><div class="profile-avatar" id="profileAvatar">د</div><div><h2 id="profileTitle">ملفي الشخصي</h2><div class="muted" id="profileEmail"></div></div></div>
+ <div class="profile-stats"><div class="profile-stat">تعليقاتي<b id="myCommentsCount">—</b></div><div class="profile-stat">إعجاباتي<b id="myLikesCount">—</b></div><div class="profile-stat">عضويتي<b id="memberSince">عضو</b></div></div>
+ <div class="profile-edit"><input id="profileNameInput" maxlength="40" placeholder="اسمك الظاهر"><button class="memberbtn primary" id="saveProfileName">حفظ الاسم</button><label class="memberbtn" for="avatarFile">تغيير الصورة</label><input id="avatarFile" type="file" accept="image/*" hidden><button class="memberbtn" id="closeProfile">إغلاق</button></div>
+ <div class="profile-edit"><button class="memberbtn" id="showFollowing">الأعضاء الذين أتابعهم</button><button class="memberbtn" id="showFollowers">المتابعون</button><button class="memberbtn" id="showNotifications">الإشعارات <span id="notificationCount">0</span></button></div>
+ <div id="privateSocialPanel" class="profile-activity" hidden></div>
+ <div class="memberstatus" id="profileStatus"></div><div class="profile-activity"><h3>آخر تعليقاتي</h3><div id="myActivity" class="muted">جاري تحميل النشاط...</div></div>
+ <div class="profile-note">يمكنك اختيار صورة شخصية؛ تُضغط داخل المتصفح وتُحفظ بحجم صغير في Firestore دون Storage مدفوع. تفاصيل نشاطك في هذه الصفحة خاصة بحسابك.</div>
+</div></section>
+<section class="profile-panel open" id="communityPanel" aria-label="مجتمع الأعضاء"><div class="profile-card">
+ <div class="profile-head"><div><h2>مجتمع درر الكلام</h2><div class="muted">تعرّف على الأعضاء وتابع من تحب.</div></div><button class="memberbtn" id="refreshMembers">تحديث القائمة</button></div>
+ <div id="membersList" class="community-list"><div class="muted">سجّل الدخول لعرض مجتمع الأعضاء.</div></div>
+</div></section>
+<main>
+<section id="posts">
+<div class="head">
+<div class="eyebrow">كلمات مختارة بعناية</div>
+<h2>من بستان الكلام</h2>
+<div class="muted">تصفّح الكلمات، وابحث عن العبارة التي تشبه قلبك.</div>
+</div>
+<div class="tools"><input id="search" class="search" placeholder="ابحث عن حكمة أو خاطرة..." aria-label="ابحث عن منشور"></div>
+<div class="filters" id="filters">
+<button class="active" data-cat="all">الكل</button>
+<button data-cat="حكمة">حكم</button>
+<button data-cat="خاطرة">خواطر</button>
+<button data-cat="اقتباس">اقتباسات</button>
+<button data-cat="دعاء">أدعية</button>
+</div>
+<div id="grid" class="grid"><div class="loading">عم نحمّل أجمل الكلمات...</div></div>
+</section>
+<section id="wisdom" class="banner">
+<div class="eyebrow">وقفة مع النفس</div>
+<p>«الكلمة الطيبة لا تحتاج إلى مال، لكنها قد تصنع في القلب فرحاً لا يُقدّر بثمن»</p>
+</section>
+</main>
+<footer>
+<div>© <span id="year"></span> <span>درر الكلام</span> — جميع الحقوق محفوظة</div>
+<div>صُنعت المحبة في كل كلمة ✦</div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script>
+'use strict';
+
+const firebaseConfig={
+ apiKey:'AIzaSyCWZDMLmUU8akEtcvolV-z3AiTikqnRHVA',
+ authDomain:'dorar-alkalam-80615.firebaseapp.com',
+ projectId:'dorar-alkalam-80615',
+ appId:'1:662903718163:web:cbf039e4bb9f443ef6dae6'
+};
+
+const $=id=>document.getElementById(id);
+$('year').textContent=new Date().getFullYear();
+
+let db=null,auth=null,currentUser=null,memberName='';
+let all=[];
+let cat='all';
+let memberMode='login';
+
+const samples=[
+ {id:'sample1',title:'وقفة مع النفس',content:'الكلمة الطيبة لا تحتاج إلى مال، لكنها قد تصنع في القلب فرحاً لا يُقدّر بثمن.',category:'حكمة',status:'published'},
+ {id:'sample2',title:'لا تستسلم',content:'كل خطوة صغيرة نحو حلمك تستحق أن تفخر بها. لا تستعجل الثمر، فالأشياء الجميلة تحتاج وقتاً.',category:'خاطرة',status:'published'}
+];
+
+function isVisible(p){
+ if(p.status==='draft')return false;
+ if(p.status==='scheduled'){
+  const t=p.publishAt?.toDate?.()?.getTime?.()||new Date(p.publishAt||0).getTime();
+  return Number.isFinite(t)&&t<=Date.now();
+ }
+ return true;
+}
+
+function anonId(){
+ let x=localStorage.getItem('dorarVisitorId');
+ if(!x){
+  x='v'+Math.random().toString(36).slice(2)+Date.now().toString(36);
+  localStorage.setItem('dorarVisitorId',x);
+ }
+ return x;
+}
+
+async function loadComments(id,el){
+ try{
+  const s=await db.collection('posts').doc(id).collection('comments').orderBy('createdAt','desc').limit(8).get();
+  el.replaceChildren();
+  s.forEach(d=>{
+   const item=document.createElement('div');
+   item.className='comment';
+   const data=d.data();
+   const who=document.createElement('b');who.textContent=(data.authorName||'زائر')+' : ';
+   item.append(who,document.createTextNode(data.text||''));
+   el.append(item);
+  });
+ }catch(e){
+  el.textContent='التعليقات غير متاحة حالياً.';
+ }
+}
+
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const list=all.filter(p=>
+  isVisible(p)&&
+  (cat==='all'||String(p.category||'حكمة')===cat)&&
+  (String(p.title||'')+' '+String(p.content||p.text||'')).toLowerCase().includes(q)
+ );
+
+ $('grid').replaceChildren();
+
+ if(!list.length){
+  const empty=document.createElement('div');
+  empty.className='empty';
+  empty.textContent='ما لقينا منشورات مطابقة لبحثك.';
+  $('grid').append(empty);
+  return;
+ }
+
+ list.forEach(p=>{
+  const c=document.createElement('article');
+  c.className='card';
+
+  if(p.imageUrl){
+   const im=document.createElement('img');
+   im.className='mainimg';
+   im.loading='lazy';
+   im.src=p.imageUrl;
+   im.alt=p.title||'صورة المنشور';
+   c.append(im);
+  }
+
+  const body=document.createElement('div');
+  body.className='cardbody';
+
+  const top=document.createElement('div');
+  top.className='cardtop';
+
+  const sym=document.createElement('div');
+  sym.className='symbol';
+  sym.textContent=p.iconText||'✦';
+
+  const label=document.createElement('span');
+  label.className='cat';
+  label.textContent=p.category||'كلمات جميلة';
+  top.append(sym,label);
+
+  const h=document.createElement('h3');
+  h.textContent=p.title||'من درر الكلام';
+
+  const para=document.createElement('p');
+  para.textContent=p.content||p.text||'';
+
+  const foot=document.createElement('div');
+  foot.className='foot';
+
+  const like=document.createElement('button');
+  like.type='button';
+  like.className='act';
+
+  const likeIdentity=currentUser?currentUser.uid:anonId();
+  const key='dorar-liked-'+p.id+'-'+likeIdentity;
+  let liked=localStorage.getItem(key)==='1';
+  let likeCount=0;
+
+  like.classList.toggle('liked',liked);
+  like.textContent=liked?'♥ أعجبك':'♡ إعجاب';
+
+  if(db&&p.id&&!String(p.id).startsWith('sample')){
+   db.collection('posts').doc(p.id).collection('likes').get()
+    .then(s=>{
+     likeCount=s.size;
+     like.textContent=(liked?'♥ ':'♡ ')+'إعجاب ('+likeCount+')';
+    }).catch(()=>{});
+  }
+
+  like.onclick=async()=>{
+   liked=!liked;
+   localStorage.setItem(key,liked?'1':'0');
+   like.classList.toggle('liked',liked);
+   like.textContent=liked?'♥ أعجبك':'♡ إعجاب';
+
+   if(db&&!String(p.id).startsWith('sample')){
+    const lid=currentUser?currentUser.uid:anonId();
+    const ref=db.collection('posts').doc(p.id).collection('likes').doc(lid);
+    try{
+     if(liked){
+      await ref.set({createdAt:firebase.firestore.FieldValue.serverTimestamp(),...(currentUser?{memberUid:currentUser.uid}:{} )});
+     }else{
+      await ref.delete();
+     }
+     likeCount=Math.max(0,likeCount+(liked?1:-1));
+     like.textContent=(liked?'♥ ':'♡ ')+'إعجاب ('+likeCount+')';
+    }catch(e){
+     like.textContent='تعذّر تسجيل الإعجاب';
+    }
+   }
+  };
+
+  const copy=document.createElement('button');
+  copy.type='button';
+  copy.className='act';
+  copy.textContent='نسخ';
+  copy.onclick=async()=>{
+   const value=(p.title||'')+'\n'+para.textContent;
+   try{
+    if(navigator.clipboard&&window.isSecureContext){
+     await navigator.clipboard.writeText(value);
+     copy.textContent='تم النسخ ✓';
+    }else{
+     throw new Error('clipboard unavailable');
+    }
+   }catch(e){
+    copy.textContent='تعذّر النسخ';
+   }
+  };
+
+  const share=document.createElement('button');
+  share.type='button';
+  share.className='act';
+  share.textContent='مشاركة';
+  share.onclick=async()=>{
+   const data={title:p.title||'درر الكلام',text:para.textContent,url:location.origin+'/#posts'};
+   try{
+    if(navigator.share){
+     await navigator.share(data);
+    }else if(navigator.clipboard&&window.isSecureContext){
+     await navigator.clipboard.writeText(data.title+'\n'+data.text+'\n'+data.url);
+     share.textContent='تم نسخ الرابط ✓';
+    }else{
+     share.textContent='المشاركة غير متاحة';
+    }
+   }catch(e){}
+  };
+
+  foot.append(like,copy,share);
+  body.append(top,h,para,foot);
+
+  if(db&&!String(p.id).startsWith('sample')){
+   const box=document.createElement('div');
+   box.className='comments';
+
+   const title=document.createElement('b');
+   title.textContent='التعليقات';
+   title.style.fontSize='12px';
+
+   const listEl=document.createElement('div');
+   listEl.className='commentlist';
+
+   const form=document.createElement('form');
+   const inp=document.createElement('input');
+   inp.placeholder='اكتب تعليقاً لطيفاً...';
+   inp.maxLength=400;
+   inp.setAttribute('aria-label','اكتب تعليقاً');
+
+   const send=document.createElement('button');
+   send.type='submit';
+   send.textContent='إرسال';
+   form.append(inp,send);
+
+   form.onsubmit=async ev=>{
+    ev.preventDefault();
+    const commentText=inp.value.trim();
+    if(!commentText)return;
+    send.disabled=true;
+    try{
+     await db.collection('posts').doc(p.id).collection('comments').add({
+      text:commentText,
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),
+      visitor:anonId().slice(0,8),
+      authorName:currentUser?(memberName||currentUser.email.split('@')[0]):'زائر',
+      ...(currentUser?{memberUid:currentUser.uid}:{})
+     });
+     inp.value='';
+     await loadComments(p.id,listEl);
+    }catch(e){
+     alert('تعذّر إرسال التعليق. تحقق من قواعد Firestore.');
+    }finally{
+     send.disabled=false;
+    }
+   };
+
+   box.append(title,listEl,form);
+   body.append(box);
+   loadComments(p.id,listEl);
+  }
+
+  c.append(body);
+  $('grid').append(c);
+ });
+}
+
+
+function setMemberStatus(message,bad=false){$('memberStatus').textContent=message;$('memberStatus').style.color=bad?'#b33b35':'var(--muted)'}
+function openMemberForm(mode){memberMode=mode;$('memberForm').classList.add('show');$('memberName').parentElement.style.display=mode==='register'?'block':'none';$('memberSubmit').textContent=mode==='register'?'إنشاء الحساب':'تسجيل الدخول';$('memberStatus').textContent=mode==='register'?'أنشئ حسابك بالبريد وكلمة المرور.':'أدخل بيانات حسابك.'}
+$('showLogin').onclick=()=>openMemberForm('login');$('showRegister').onclick=()=>openMemberForm('register');$('memberCancel').onclick=()=>{$('memberForm').classList.remove('show')};
+$('memberSubmit').onclick=async()=>{
+ const email=$('memberEmail').value.trim(),password=$('memberPassword').value,name=$('memberName').value.trim();
+ if(!email||!password)return setMemberStatus('اكتب البريد الإلكتروني وكلمة المرور.',true);
+ if(password.length<6)return setMemberStatus('كلمة المرور لازم تكون 6 أحرف على الأقل.',true);
+ $('memberSubmit').disabled=true;
+ try{
+  if(memberMode==='register'){
+   if(name.length<2)return setMemberStatus('اكتب اسماً من حرفين على الأقل.',true);
+   const cred=await auth.createUserWithEmailAndPassword(email,password);
+   await db.collection('members').doc(cred.user.uid).set({displayName:name,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  }else{
+   await auth.signInWithEmailAndPassword(email,password);
+  }
+  $('memberForm').classList.remove('show');$('memberPassword').value='';
+ }catch(e){
+  const messages={'auth/email-already-in-use':'هذا البريد مسجّل من قبل. سجّل الدخول بدلاً من إنشاء حساب جديد.','auth/invalid-email':'البريد الإلكتروني غير صحيح.','auth/weak-password':'كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.','auth/user-not-found':'ما لقينا حساباً بهذا البريد.','auth/wrong-password':'كلمة المرور غير صحيحة.','auth/invalid-credential':'بيانات الدخول غير صحيحة.','auth/operation-not-allowed':'تسجيل البريد وكلمة المرور غير مفعّل في Firebase Authentication.'};
+  setMemberStatus(messages[e.code]||('تعذّر إكمال العملية: '+(e.code||e.message)),true);
+ }finally{$('memberSubmit').disabled=false}
+};
+async function updateMemberUI(user){
+ currentUser=user||null;
+ if(user){
+  try{const ref=db.collection('members').doc(user.uid),snap=await ref.get();if(snap.exists)memberName=snap.data().displayName||user.email.split('@')[0];else{memberName=user.email.split('@')[0];await ref.set({displayName:memberName,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()})}}catch(e){memberName=user.email.split('@')[0];console.warn('member profile:',e)}
+  $('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('memberHint').textContent='حسابك مسجّل، افتح ملفك الشخصي لمتابعة نشاطك.';$('memberActions').replaceChildren();const profileBtn=document.createElement('button');profileBtn.className='memberbtn primary';profileBtn.textContent='ملفي الشخصي';profileBtn.onclick=openProfile;$('memberActions').append(profileBtn);const out=document.createElement('button');out.className='memberbtn';out.textContent='تسجيل الخروج';out.onclick=()=>auth.signOut();$('memberActions').append(out);$('profilePanel').classList.remove('open');
+ }else{
+  memberName='';$('memberGreeting').textContent='أهلاً بك في درر الكلام 🌿';$('memberHint').textContent='سجّل حساباً لتظهر مشاركاتك باسمك.';$('memberActions').replaceChildren();const login=document.createElement('button');login.className='memberbtn';login.textContent='تسجيل الدخول';login.onclick=()=>openMemberForm('login');const reg=document.createElement('button');reg.className='memberbtn primary';reg.textContent='إنشاء حساب';reg.onclick=()=>openMemberForm('register');$('memberActions').append(login,reg);
+ }
+ render();loadCommunity();
+}
+async function openProfile(){
+ if(!currentUser)return;
+ $('profilePanel').classList.add('open');$('profilePanel').scrollIntoView({behavior:'smooth',block:'start'});
+ $('profileTitle').textContent=memberName||'ملفي الشخصي';$('profileEmail').textContent=currentUser.email||'';
+ $('profileNameInput').value=memberName||'';$('profileAvatar').textContent=(memberName||'د').trim().charAt(0).toUpperCase()||'د';$('profileAvatar').style.backgroundImage='';
+ $('profileStatus').textContent='جاري تحميل إحصائيات حسابك...';$('myActivity').textContent='جاري تحميل النشاط...';
+ try{
+  const memberSnap=await db.collection('members').doc(currentUser.uid).get();
+  const memberData=memberSnap.exists?memberSnap.data():{};const created=memberData.createdAt;
+  $('memberSince').textContent=created&&created.toDate?created.toDate().toLocaleDateString('ar'): 'عضو';
+  if(memberData.avatarData){$('profileAvatar').textContent='';$('profileAvatar').style.backgroundImage='url('+memberData.avatarData+')';$('profileAvatar').style.backgroundSize='cover';$('profileAvatar').style.backgroundPosition='center'}
+  else{$('profileAvatar').style.backgroundImage='';$('profileAvatar').textContent=(memberName||'د').charAt(0)}
+  await loadNotifications();
+ }catch(e){$('memberSince').textContent='عضو'}
+ const postIds=all.filter(p=>p.id&&!String(p.id).startsWith('sample')).map(p=>p.id);
+ const jobs=await Promise.allSettled(postIds.map(async id=>{
+  const base=db.collection('posts').doc(id);
+  const pair=await Promise.all([
+   base.collection('comments').where('memberUid','==',currentUser.uid).get(),
+   base.collection('likes').doc(currentUser.uid).get()
+  ]);
+  return {comments:pair[0].docs,likes:pair[1].exists?1:0};
+ }));
+ const good=jobs.filter(x=>x.status==='fulfilled').map(x=>x.value);
+ const comments=good.flatMap(x=>x.comments);
+ const likes=good.reduce((n,x)=>n+x.likes,0);
+ $('myCommentsCount').textContent=jobs.some(x=>x.status==='rejected')?'—':comments.length.toLocaleString('ar');
+ $('myLikesCount').textContent=jobs.some(x=>x.status==='rejected')?'—':likes.toLocaleString('ar');
+ if(jobs.some(x=>x.status==='rejected'))$('profileStatus').textContent='تعذّر تحميل بعض الإحصائيات. جرّب تحديث الصفحة.';else $('profileStatus').textContent='إحصائياتك وسجل نشاطك في هذا الملف خاصان بك ولا يظهران لبقية الأعضاء. تُحتسب الإعجابات التي تسجلها وأنت داخل الحساب.';
+ comments.sort((a,b)=>(b.data().createdAt?.toMillis?.()||0)-(a.data().createdAt?.toMillis?.()||0));
+ $('myActivity').replaceChildren();
+ if(!comments.length){$('myActivity').textContent='لسه ما عندك تعليقات مسجّلة.';return}
+ comments.slice(0,10).forEach(d=>{const el=document.createElement('div');el.className='profile-item';el.textContent=d.data().text||'تعليق';$('myActivity').append(el)});
+}
+$('closeProfile').onclick=()=>$('profilePanel').classList.remove('open');
+$('saveProfileName').onclick=async()=>{
+ if(!currentUser)return;const name=$('profileNameInput').value.trim();
+ if(name.length<2||name.length>40){$('profileStatus').textContent='الاسم لازم يكون بين حرفين و40 حرفاً.';return}
+ $('saveProfileName').disabled=true;
+ try{
+  await db.collection('members').doc(currentUser.uid).update({displayName:name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+  memberName=name;$('memberGreeting').textContent='أهلاً '+memberName+' 🌿';$('profileTitle').textContent=memberName;$('profileAvatar').textContent=memberName.charAt(0).toUpperCase();$('profileStatus').textContent='تم تحديث اسمك بنجاح.';render();
+ }catch(e){$('profileStatus').textContent='تعذّر حفظ الاسم: '+(e.code||e.message)}finally{$('saveProfileName').disabled=false}
+};
+
+
+async function loadCommunity(){
+ const host=$('membersList');if(!host)return;host.textContent='جاري تحميل الأعضاء...';
+ try{
+  const snap=await db.collection('members').orderBy('createdAt','desc').limit(60).get();host.replaceChildren();
+  if(snap.empty){host.textContent='لسه ما في أعضاء.';return}
+  for(const doc of snap.docs){const uid=doc.id,data=doc.data();if(currentUser&&uid===currentUser.uid)continue;
+   const row=document.createElement('div');row.className='community-user';const avatar=document.createElement('div');avatar.className='profile-avatar';
+   if(data.avatarData){avatar.textContent='';avatar.style.backgroundImage='url('+data.avatarData+')';avatar.style.backgroundSize='cover';avatar.style.backgroundPosition='center'}else avatar.textContent=(data.displayName||'د').trim().charAt(0)||'د';
+   const who=document.createElement('div');who.className='who';const name=document.createElement('b');name.textContent=data.displayName||'عضو درر الكلام';const hint=document.createElement('small');hint.textContent='عضو في المجتمع';who.append(name,hint);row.append(avatar,who);
+   if(currentUser){const btn=document.createElement('button');btn.className='memberbtn';btn.textContent='متابعة';btn.onclick=()=>toggleFollow(uid,btn);row.append(btn);try{const f=await db.collection('memberFollows').doc(currentUser.uid+'_'+uid).get();if(f.exists)btn.textContent='إلغاء المتابعة'}catch(e){} }
+   host.append(row);
+  }
+  if(!host.children.length)host.textContent='أنت أول عضو ظاهر بالقائمة.';
+ }catch(e){host.textContent='تعذّر تحميل الأعضاء. تأكد من نشر قواعد Firestore الجديدة.'}
+}
+async function toggleFollow(targetUid,btn){
+ if(!currentUser){alert('سجّل الدخول أولاً.');return}if(targetUid===currentUser.uid)return;
+ btn.disabled=true;const id=currentUser.uid+'_'+targetUid,ref=db.collection('memberFollows').doc(id);
+ try{const snap=await ref.get();if(snap.exists){await ref.delete();btn.textContent='متابعة'}else{
+  await ref.set({followerUid:currentUser.uid,followingUid:targetUid,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+  await db.collection('members').doc(targetUid).collection('notifications').add({type:'follow',senderUid:currentUser.uid,senderName:memberName||'عضو',createdAt:firebase.firestore.FieldValue.serverTimestamp(),read:false});
+  btn.textContent='إلغاء المتابعة';
+ }}catch(e){alert('تعذّر تنفيذ المتابعة: '+(e.code||e.message))}finally{btn.disabled=false}
+}
+async function loadNotifications(){
+ if(!currentUser)return;try{const snap=await db.collection('members').doc(currentUser.uid).collection('notifications').orderBy('createdAt','desc').limit(20).get();const unread=snap.docs.filter(d=>!d.data().read).length;$('notificationCount').textContent=unread.toLocaleString('ar');window._dorarNotifications=snap.docs.map(d=>({id:d.id,...d.data()}));}catch(e){$('notificationCount').textContent='—'}
+}
+$('showFollowers').onclick=async()=>{const box=$('privateSocialPanel');box.hidden=false;box.replaceChildren();const h=document.createElement('h3');h.textContent='الأعضاء الذين يتابعونك';box.append(h);try{const snap=await db.collection('memberFollows').where('followingUid','==',currentUser.uid).get();if(snap.empty){box.append(document.createTextNode('لسه ما عندك متابعين.'));return}for(const d of snap.docs){const uid=d.data().followerUid;const m=await db.collection('members').doc(uid).get();const row=document.createElement('div');row.className='social-row';row.textContent=m.exists?(m.data().displayName||'عضو'):'عضو';box.append(row)}}catch(e){box.append(document.createTextNode('تعذّر تحميل قائمة المتابعين.'))}};
+$('showNotifications').onclick=()=>{const box=$('privateSocialPanel');box.hidden=false;box.replaceChildren();const h=document.createElement('h3');h.textContent='إشعاراتك الخاصة';box.append(h);const items=window._dorarNotifications||[];if(!items.length){box.append(document.createTextNode('ما عندك إشعارات حالياً.'));return}items.forEach(n=>{const row=document.createElement('div');row.className='social-row';row.textContent=(n.senderName||'عضو')+' بدأ بمتابعتك.';box.append(row);if(!n.read)db.collection('members').doc(currentUser.uid).collection('notifications').doc(n.id).update({read:true}).catch(()=>{})});$('notificationCount').textContent='0'};
+$('showFollowing').onclick=async()=>{const box=$('privateSocialPanel');box.hidden=false;box.replaceChildren();const h=document.createElement('h3');h.textContent='الأعضاء الذين تتابعهم';box.append(h);try{const snap=await db.collection('memberFollows').where('followerUid','==',currentUser.uid).get();if(snap.empty){box.append(document.createTextNode('لسه ما تابعت أي عضو.'));return}for(const d of snap.docs){const uid=d.data().followingUid;const m=await db.collection('members').doc(uid).get();const row=document.createElement('div');row.className='social-row';row.textContent=m.exists?(m.data().displayName||'عضو'):'عضو';box.append(row)}}catch(e){box.append(document.createTextNode('تعذّر تحميل القائمة.'))}};
+$('avatarFile').addEventListener('change',async ev=>{
+ const file=ev.target.files&&ev.target.files[0];if(!file||!currentUser)return;if(!file.type.startsWith('image/')){alert('اختر ملف صورة.');return}if(file.size>8*1024*1024){alert('الصورة كبيرة؛ اختر صورة أقل من 8 ميغابايت.');ev.target.value='';return}
+ try{const data=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),ctx=c.getContext('2d');const scale=Math.min(1,256/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);ctx.drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.65))};img.onerror=reject;img.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)});
+  if(data.length>190000){alert('الصورة الناتجة ما زالت كبيرة؛ جرّب صورة أبسط.');return}await db.collection('members').doc(currentUser.uid).update({avatarData:data,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});$('profileAvatar').textContent='';$('profileAvatar').style.backgroundImage='url('+data+')';$('profileAvatar').style.backgroundSize='cover';$('profileAvatar').style.backgroundPosition='center';$('profileStatus').textContent='تم تحديث صورتك الشخصية.';loadCommunity();
+ }catch(e){$('profileStatus').textContent='تعذّر حفظ الصورة: '+(e.code||e.message)}finally{ev.target.value=''}
+});
+$('refreshMembers').onclick=loadCommunity;
+
+function localDay(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+async function recordVisit(){
+ if(!db)return;const day=localDay(),visitor=anonId(),markId=visitor+'_'+day,mark=db.collection('siteVisitMarks').doc(markId),summary=db.collection('siteStats').doc('summary');
+ try{await db.runTransaction(async tx=>{const seen=await tx.get(mark);if(seen.exists)return;const snap=await tx.get(summary);const old=snap.exists?snap.data():{totalVisits:0,todayVisits:0,day};const same=old.day===day;tx.set(mark,{day,createdAt:firebase.firestore.FieldValue.serverTimestamp()});tx.set(summary,{totalVisits:(Number(old.totalVisits)||0)+1,todayVisits:same?(Number(old.todayVisits)||0)+1:1,day,updatedAt:firebase.firestore.FieldValue.serverTimestamp()})})}catch(e){console.warn('visit counter unavailable:',e)}
+}
+
+$('search').addEventListener('input',render);
+
+$('filters').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-cat]');
+ if(!b)return;
+ cat=b.dataset.cat;
+ document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));
+ render();
+});
+
+setInterval(render,60000);
+
+try{
+ firebase.initializeApp(firebaseConfig);
+ db=firebase.firestore();
+ auth=firebase.auth();
+ auth.onAuthStateChanged(updateMemberUI);
+ recordVisit();loadCommunity();
+ db.collection('posts').onSnapshot(s=>{
+  all=s.docs.map(d=>({id:d.id,...d.data()}))
+   .sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
+  if(!all.length)all=samples;
+  render();
+ },e=>{
+  console.error('Firestore snapshot error:',e);
+  all=samples;
+  render();
+ });
+}catch(e){
+ console.error('Firebase initialization error:',e);
+ all=samples;
+ render();
+}
+</script>
+</body>
+</html>
