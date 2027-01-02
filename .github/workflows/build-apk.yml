@@ -42,6 +42,10 @@ jobs:
         shell: bash
         run: |
           mkdir -p app/src/main/java/com/dorarkalam/app
+          mkdir -p app/src/main/res/drawable-nodpi
+
+          test -f dorar-icon.png || { echo "Icon file dorar-icon.png not found"; exit 1; }
+          cp dorar-icon.png app/src/main/res/drawable-nodpi/ic_launcher.png
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -81,8 +85,8 @@ jobs:
                   applicationId 'com.dorarkalam.app'
                   minSdk 23
                   targetSdk 35
-                  versionCode 1
-                  versionName '1.0'
+                  versionCode 2
+                  versionName '1.1'
               }
           }
           EOF
@@ -93,6 +97,8 @@ jobs:
               <application
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:label="درر الكلام"
+                  android:icon="@drawable/ic_launcher"
+                  android:roundIcon="@drawable/ic_launcher"
                   android:usesCleartextTraffic="false">
                   <activity
                       android:name=".MainActivity"
